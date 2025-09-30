@@ -151,3 +151,12 @@ A **web-based platform** where users can:
 
 ## 📜 License
 This project is open-source and available under the [MIT License](LICENSE).
+
+
+## Command for running backend(Run inside backend directory) 
+
+- uvicorn main:app --reload --timeout-keep-alive 300
+
+## Command for running frontend(Run inside frontend directory) 
+
+- python -m http.server 8000
