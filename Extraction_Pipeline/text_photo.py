@@ -8,10 +8,19 @@ import easyocr
 from tqdm import tqdm
 import argparse
 from pathlib import Path
+import google.generativeai as genai
 
 # Suppress warnings for cleaner output
 warnings.filterwarnings("ignore")
 os.environ['PYTHONWARNINGS'] = 'ignore'
+
+# --- IMPORTANT: Set Your API Key ---
+try:
+    genai.configure(api_key="AIzaSyAUBfHtGosXbQb9x23BOdfTxYggxjDGIs0")
+except KeyError:
+    print("❌ ERROR: GOOGLE_API_KEY environment variable not set.")
+    print("Please set your API key before running.")
+    exit()
 
 class PDFTextExtractor:
     def __init__(self, languages=['en'], gpu=False, verbose=False):
@@ -266,7 +275,7 @@ def simple_usage():
     Simple usage example for direct script execution
     """
     # PDF file path
-    pdf_path = r"D:\Downloads\LawDecodes\Legal Files for testing\Docx\ACME CORPORATION.docx"
+    pdf_path = r"SOFTWARE.docx"
     
     # Initialize extractor
     extractor = PDFTextExtractor(languages=['en'], gpu=False, verbose=False)

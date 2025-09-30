@@ -5,7 +5,12 @@
     --black: #000; 
     --lightBlue: #17a;
 }
-
+.form-notice {
+    font-size: 13px;
+    color: #666;
+    text-align: center;
+    margin: -10px 0 15px 0;
+}
 * {
     margin: 0;
     padding: 0;
@@ -315,18 +320,4 @@ form .linkTxt {
 /* Smooth transitions */
 #loginSection, #securitySection {
     transition: all 0.3s ease;
-}
-/* Ensure both forms take full width inside form-box */
-.form-box form {
-    width: 100%;
-}
-
-/* Make sure hidden forms don't take up space */
-form[style*="display: none"] {
-    display: none !important;
-}
-
-/* Optional: Add slight spacing for security section */
-#securitySection {
-    padding-top: 10px;
 }

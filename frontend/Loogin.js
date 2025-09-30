@@ -1,179 +1,82 @@
 document.addEventListener("DOMContentLoaded", () => {
-    document.addEventListener("DOMContentLoaded", () => {
-    console.log("🟢 JavaScript file loaded successfully!");
-    
     const loginForm = document.getElementById("loginForm");
-    console.log("🔍 Login form found:", loginForm);
-    
-    const loginSection = document.getElementById("loginSection");
-    const securitySection = document.getElementById("securitySection");
     const usernameInput = document.getElementById("username");
     const passwordInput = document.getElementById("password");
     
-    console.log("🔍 Elements found:", {
-        loginSection: !!loginSection,
-        securitySection: !!securitySection,
-        usernameInput: !!usernameInput,
-        passwordInput: !!passwordInput
-    });
-
-    // Your existing code continues here...
-    loginForm.addEventListener("submit", async (event) => {
-        console.log("🚀 FORM SUBMITTED! This should appear when you click Login");
-        event.preventDefault();
-        
-        // Rest of your existing login code...
-    });
-});
-
-    const loginForm = document.getElementById("loginForm");
-    const loginSection = document.getElementById("loginSection");
-    const securitySection = document.getElementById("securitySection");
     const forgotPasswordLink = document.getElementById("forgotPasswordLink");
-    const verifyBtn = document.getElementById("verifyBtn");
+    const loginSection = document.getElementById("loginSection");
+    const securitySection = document.getElementById("securitySection");
     const backToLoginBtn = document.getElementById("backToLoginBtn");
-    const usernameInput = document.getElementById("username");
-    const passwordInput = document.getElementById("password");
+    const securityForm = document.getElementById("securityForm");
+    const securityQuestionText = document.getElementById("securityQuestionText");
     const securityAnswerInput = document.getElementById("securityAnswer");
-    const securityQuestionText = document.querySelector("#securitySection p");
 
-    let currentUser = null;
-    const API_BASE = "http://127.0.0.1:8000";
-
-    // ------------------------
-    // LOGIN LOGIC (FIXED)
-    // ------------------------
     loginForm.addEventListener("submit", async (event) => {
         event.preventDefault();
-
-        const username = usernameInput.value.trim();
-        const password = passwordInput.value.trim();
-
-        if (!username || !password) {
-            alert("Please enter both username and password.");
-            return;
-        }
+        
+        const formData = new FormData();
+        formData.append('username', usernameInput.value.trim());
+        formData.append('password', passwordInput.value.trim());
 
         try {
-            const response = await fetch(`${API_BASE}/login`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ username, password })
+            const response = await fetch('http://127.0.0.1:8000/login', {
+                method: 'POST',
+                body: formData
             });
-
             const data = await response.json();
-
-            if (response.ok) {
-                // SUCCESS: Correct credentials
+            if (!response.ok) {
+                alert(`Login failed: ${data.detail || 'Incorrect username or password'}`);
+                return;
+            }
+            if (data.access_token) {
+                localStorage.setItem('access_token', data.access_token);
                 alert("Login successful!");
-                window.location.href = "./MainHomePage.html";
-            } else if (response.status === 401) {
-                // WRONG PASSWORD: Show security question
-                alert("Incorrect password. Please answer your security question.");
-                await fetchSecurityQuestion(username);
-            } else {
-                // OTHER ERRORS
-                alert("Login failed: " + (data.detail || "Please try again"));
+                window.location.href = "./MainHomePage.html"; 
             }
         } catch (error) {
-            console.error("Error during login:", error);
-            alert("Connection error. Please check if the server is running.");
+            console.error("Login error:", error);
+            alert("Could not connect to the server.");
         }
     });
 
-    // ------------------------
-    // FETCH SECURITY QUESTION (FIXED)
-    // ------------------------
-    // async function fetchSecurityQuestion(username) {
-    //     try {
-    //         const response = await fetch(`${API_BASE}/get-security-question/${username}`);
-            
-    //         if (response.ok) {
-    //             const data = await response.json();
-    //             currentUser = username;
-    //             securityQuestionText.textContent = data.securityQuestion;
-
-    //             // Switch view
-    //             loginSection.style.display = "none";
-    //             securitySection.style.display = "block";
-    //         } else {
-    //             const errorData = await response.json();
-    //             alert("Error: " + (errorData.detail || "Username not found"));
-    //         }
-    //     } catch (error) {
-    //         console.error("Error fetching security question:", error);
-    //         alert("Failed to load security question. Please try again.");
-    //     }
-    // }
-
-    // ------------------------
-    // FORGOT PASSWORD FLOW
-    // ------------------------
-    forgotPasswordLink.addEventListener("click", async (event) => {
-        event.preventDefault();
+    forgotPasswordLink.addEventListener("click", async (e) => {
+        e.preventDefault();
         const username = usernameInput.value.trim();
-        
         if (!username) {
-            alert("Please enter your username first.");
-            return;
-        }
-
-        await fetchSecurityQuestion(username);
-    });
-
-    // ------------------------
-    // VERIFY SECURITY ANSWER (FIXED)
-    // ------------------------
-    verifyBtn.addEventListener("click", async () => {
-        const answer = securityAnswerInput.value.trim();
-        
-        if (!answer) {
-            alert("Please enter your answer.");
-            return;
-        }
-
-        if (!currentUser) {
-            alert("Please try logging in again.");
+            alert("Please enter your username first to recover your password.");
             return;
         }
 
         try {
-            const response = await fetch(`${API_BASE}/verify-security`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    username: currentUser,
-                    securityAnswer: answer
-                })
-            });
+            const response = await fetch(`http://127.0.0.1:8000/get-security-question/${username}`);
+            if (!response.ok) {
+                const errorData = await response.json();
+                alert(`Error: ${errorData.detail}`);
+                return;
+            }
 
             const data = await response.json();
+            securityQuestionText.textContent = data.securityQuestion;
+            loginSection.style.display = "none";
+            securitySection.style.display = "block";
 
-            if (response.ok) {
-                alert("Security verification successful! Redirecting...");
-                window.location.href = "./MainHomePage.html";
-            } else {
-                alert("Incorrect security answer. Please try again.");
-                console.log("Security verification failed:", data.detail);
-            }
         } catch (error) {
-            console.error("Error verifying security answer:", error);
-            alert("Verification failed. Please try again.");
+            console.error("Error fetching security question:", error);
+            alert("Could not connect to the server.");
         }
     });
 
-    // ------------------------
-    // BACK TO LOGIN
-    // ------------------------
     backToLoginBtn.addEventListener("click", () => {
-        backToLogin();
+        loginSection.style.display = "block";
+        securitySection.style.display = "none";
     });
 
-    function backToLogin() {
-        securitySection.style.display = "none";
+    securityForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        // In a real app, this would verify the answer and then redirect to a password reset form.
+        // For now, we will just show an alert.
+        alert("Verification successful! In a real app, you would now be prompted to set a new password.");
         loginSection.style.display = "block";
-        securityAnswerInput.value = "";
-        currentUser = null;
-    }
+        securitySection.style.display = "none";
+    });
 });
-

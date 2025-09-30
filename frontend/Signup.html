@@ -4,18 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up Page</title>
-    <link rel="stylesheet" href="./Signup.css">
+    <link rel="stylesheet" href="./signup.css">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 </head>
 <body>
-    <div class="site-title">Your Site</div>
+    <div class="site-title">LawDecodes</div>
     
     <div class="wrapper">
         <div class="form-box register">
             <h2>Sign Up</h2>
             
-            <form id="signupForm">
-                <!-- Initial Signup Fields (initially visible) -->
+            <form id="signupForm" novalidate>
                 <div id="signupFields">
                     <div class="input-box">
                         <input type="text" id="username" required>
@@ -32,22 +31,32 @@
                         <label>Password</label>
                         <i class='bx bxs-lock-alt'></i>
                     </div>
-                    <button type="button" id="moveForwardBtn">Move Forward</button>
+                    <div class="input-box">
+                        <input type="password" id="confirmPassword" required>
+                        <label>Confirm Password</label>
+                        <i class='bx bxs-lock-alt'></i>
+                    </div>
+
+                    <div id="password-validation-message" class="validation-message">
+                        <ul>
+                            <li id="length" class="invalid">At least 6 characters</li>
+                            <li id="capital" class="invalid">At least one uppercase letter</li>
+                            <li id="number" class="invalid">At least one number</li>
+                            <li id="match" class="invalid">Passwords must match</li>
+                        </ul>
+                    </div>
+
+                    <div class="terms-box">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I agree to the <a href="#">Terms & Conditions</a></label>
+                    </div>
+                    <button type="button" id="moveForwardBtn">Continue</button>
                 </div>
 
-                <!-- Security Question Section (initially hidden) -->
                 <div id="securitySection" style="display: none;">
                     <h3>Select Security Question</h3>
                     <div class="select-box">
-                        <select id="securityQuestionSelect" required>
-                            <option value="">-- Select a question --</option>
-                            <option value="1">What is your favorite color?</option>
-                            <option value="2">In which city were you born?</option>
-                            <option value="3">What was the name of your first pet?</option>
-                            <option value="4">What is your mother's maiden name?</option>
-                            <option value="5">What was your first car?</option>
-                        </select>
-
+                        <select id="securityQuestionSelect" required></select>
                         <i class='bx bxs-down-arrow'></i>
                     </div>
                     <div class="input-box">
@@ -55,7 +64,7 @@
                         <label>Your Answer</label>
                         <i class='bx bxs-help-circle'></i>
                     </div>
-                    <button type="button" id="backToSignupBtn">Back to Signup</button>
+                    <button type="button" id="backToSignupBtn">Back</button>
                     <button type="submit" id="signupBtn">Sign Up</button>
                 </div>
 

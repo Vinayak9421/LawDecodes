@@ -8,6 +8,17 @@
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 </head>
 <body>
+<<<<<<< HEAD
+    <div class="site-title">LawDecodes</div>
+    
+    <div class="wrapper">
+        <div class="form-box">
+            
+            <div id="loginSection">
+                <h2>Login</h2>
+                
+                <form id="loginForm">
+=======
     <div class="site-title">Your Site</div>
     
     <div class="wrapper">
@@ -17,6 +28,7 @@
             <!-- LOGIN FORM -->
             <form id="loginForm">
                 <div id="loginSection">
+>>>>>>> 9563786a40f6378325fab41ab70ae8645a1de149
                     <div class="input-box">
                         <input type="text" id="username" required>
                         <label>Username</label>
@@ -27,19 +39,28 @@
                         <label>Password</label>
                         <i class='bx bxs-lock-alt'></i>
                     </div>
+<<<<<<< HEAD
+                    
+                    <p class="form-notice">Usernames are case-insensitive.</p>
+                    
+=======
+>>>>>>> 9563786a40f6378325fab41ab70ae8645a1de149
                     <button type="submit">Login</button>
                     
                     <div class="forgot-password">
                         <a href="#" id="forgotPasswordLink">Forgot Password?</a>
                     </div>
-                </div>
-            </form>
+                </form>
 
-            <!-- SEPARATE SECURITY FORM -->
-            <form id="securityForm" style="display: none;">
-                <div id="securitySection">
-                    <h3>Security Question</h3>
-                    <p>What is your favorite color?</p>
+                <div class="linkTxt">
+                    <p>Don't have an account? <a href="./Signup.html">Sign up</a></p>
+                </div>
+            </div>
+
+            <div id="securitySection" style="display: none;">
+                <h3>Security Question</h3>
+                <p id="securityQuestionText">What is your favorite color?</p>
+                <form id="securityForm">
                     <div class="input-box">
                         <input type="text" id="securityAnswer" required>
                         <label>Your Answer</label>
@@ -47,13 +68,9 @@
                     </div>
                     <button type="submit" id="verifyBtn">Verify</button>
                     <button type="button" id="backToLoginBtn">Back to Login</button>
-                </div>
-            </form>
-
-    <div class="linkTxt">
-        <p>Don't have an account? <a href="./Signup.html">Sign up</a></p>
-    </div>
-</div>
+                </form>
+            </div>
+        </div>
 
         <div class="info-text">
             <h2>Welcome Back!</h2>
@@ -61,6 +78,6 @@
         </div>
     </div>
 
-    <script src="./login.js"></script>
+    <script src="./Loogin.js"></script>
 </body>
 </html>
