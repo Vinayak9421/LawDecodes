@@ -1,0 +1,439 @@
+{
+  "terms": [
+    {
+      "term": "Aggregate Liability",
+      "definition": "The maximum total amount of money a party can be held responsible for under a contract or for a claim over its entire term.",
+      "source": "gemini"
+    },
+    {
+      "term": "Confidential Information",
+      "definition": "Non-public information designated as secret, whose unauthorized disclosure could harm the owner.",
+      "source": "gemini"
+    },
+    {
+      "term": "Consequential Damages",
+      "definition": "Losses that do not flow directly and immediately from an act but are a result of the act, such as lost profits.",
+      "source": "gemini"
+    },
+    {
+      "term": "Contract",
+      "definition": "A legally binding agreement between two or more parties that creates mutual obligations enforceable by law.",
+      "source": "gemini"
+    },
+    {
+      "term": "Cover Damages",
+      "definition": "Damages awarded to a buyer who had to purchase substitute goods when the seller breached a contract, representing the difference between the contract price and the cost of the substitute.",
+      "source": "gemini"
+    },
+    {
+      "term": "Delaware corporation",
+      "definition": "A company legally registered and incorporated under the business laws of the state of Delaware.",
+      "source": "gemini"
+    },
+    {
+      "term": "Disclaimer",
+      "definition": "A statement that denies or limits a legal liability or responsibility, often used to exclude warranties.",
+      "source": "gemini"
+    },
+    {
+      "term": "Entire Agreement",
+      "definition": "A contract clause stating that the written agreement constitutes the complete and final understanding between the parties, superseding all prior discussions.",
+      "source": "gemini"
+    },
+    {
+      "term": "Except as expressly provided herein",
+      "definition": "A legal phrase meaning that the general rule or statement applies, unless a specific exception is clearly written elsewhere in this document.",
+      "source": "gemini"
+    },
+    {
+      "term": "Exclusion of Consequential Damages",
+      "definition": "A contract clause that explicitly states that one party will not be liable for indirect or remote losses resulting from a breach.",
+      "source": "gemini"
+    },
+    {
+      "term": "Express Warranty",
+      "definition": "A specific promise or affirmation of fact made by the seller to the buyer, explicitly stating the quality or performance of goods.",
+      "source": "gemini"
+    },
+    {
+      "term": "Fitness for a Particular Purpose",
+      "definition": "An implied warranty that goods sold are suitable for the specific purpose for which the buyer intends to use them, if that purpose was known to the seller.",
+      "source": "gemini"
+    },
+    {
+      "term": "Force Majeure",
+      "definition": "A contractual provision that excuses a party from fulfilling their obligations due to unforeseeable circumstances beyond their control, like natural disasters or war.",
+      "source": "gemini"
+    },
+    {
+      "term": "Governing Law",
+      "definition": "The specific laws of a particular jurisdiction that will be used to interpret and enforce a contract.",
+      "source": "gemini"
+    },
+    {
+      "term": "IN WITNESS WHEREOF",
+      "definition": "A formal closing phrase in a legal document, indicating that the parties are signing to confirm their agreement.",
+      "source": "gemini"
+    },
+    {
+      "term": "Implied Warranty",
+      "definition": "A guarantee that is not explicitly stated but is presumed by law to exist in a sale of goods.",
+      "source": "gemini"
+    },
+    {
+      "term": "Incidental Damages",
+      "definition": "Expenses directly incurred by the non-breaching party in dealing with a breach of contract, such as costs for inspection or storage of rejected goods.",
+      "source": "gemini"
+    },
+    {
+      "term": "Indemnification",
+      "definition": "A contractual promise by one party to compensate another for specific losses or damages incurred.",
+      "source": "gemini"
+    },
+    {
+      "term": "Indirect Damages",
+      "definition": "Losses that are a result of a breach of contract but are not directly caused by it, often referring to lost profits or business opportunities.",
+      "source": "gemini"
+    },
+    {
+      "term": "Intellectual Property Rights",
+      "definition": "Legal rights that protect creations of the mind, such as inventions, literary and artistic works, designs, and symbols, names, and images used in commerce.",
+      "source": "gemini"
+    },
+    {
+      "term": "License Grant",
+      "definition": "The permission given by one party (licensor) to another (licensee) to use specific intellectual property under certain conditions.",
+      "source": "gemini"
+    },
+    {
+      "term": "Limitation of Liability",
+      "definition": "A contract clause that caps or restricts the total amount of money one party can be held liable for to another.",
+      "source": "gemini"
+    },
+    {
+      "term": "Non-Infringement",
+      "definition": "A warranty or assurance that a product or activity does not violate the intellectual property rights of others.",
+      "source": "gemini"
+    },
+    {
+      "term": "Punitive Damages",
+      "definition": "Damages awarded in addition to actual losses, intended to punish the defendant for malicious or reckless conduct and deter similar actions.",
+      "source": "gemini"
+    },
+    {
+      "term": "Severability",
+      "definition": "A contract clause stating that if one part of the agreement is found to be invalid, the remaining parts will still be enforceable.",
+      "source": "gemini"
+    },
+    {
+      "term": "Special Damages",
+      "definition": "Damages that are specific to the particular circumstances of the claimant, rather than general losses, such as lost wages or medical expenses.",
+      "source": "gemini"
+    },
+    {
+      "term": "Statutory Warranty",
+      "definition": "A warranty required or implied by law, rather than being explicitly stated in a contract.",
+      "source": "gemini"
+    },
+    {
+      "term": "Termination for Cause",
+      "definition": "The right of one party to end a contract due to a specific breach or failure by the other party, as defined in the agreement.",
+      "source": "gemini"
+    },
+    {
+      "term": "Tort",
+      "definition": "A civil wrong that causes a claimant to suffer loss or harm, resulting in legal liability for the person who commits the tortious act.",
+      "source": "gemini"
+    },
+    {
+      "term": "WHEREAS",
+      "definition": "A formal introductory word used in legal documents to state background information, premises, or justifications for the subsequent provisions.",
+      "source": "gemini"
+    },
+    {
+      "term": "Warranties",
+      "definition": "Promises or guarantees made by one party to another, assuring that certain facts are true or that certain conditions will be met.",
+      "source": "gemini"
+    },
+    {
+      "term": "Warranty of Merchantability",
+      "definition": "An implied warranty that goods are reasonably fit for the general purpose for which they are sold and are of average quality.",
+      "source": "gemini"
+    },
+    {
+      "term": "acts of God",
+      "definition": "Unforeseeable natural events, such as floods or earthquakes, that are beyond human control and may excuse contractual obligations.",
+      "source": "gemini"
+    },
+    {
+      "term": "and interest",
+      "definition": "A phrase typically added to an amount owed, meaning that statutory or contractual interest will also be due on that amount.",
+      "source": "gemini"
+    },
+    {
+      "term": "as available",
+      "definition": "A term indicating that something will be provided only if it is currently accessible or obtainable, without a guarantee of continuous provision.",
+      "source": "gemini"
+    },
+    {
+      "term": "as is",
+      "definition": "A term in a sale indicating that the buyer accepts an item in its current condition, without any warranties regarding its quality or fitness.",
+      "source": "gemini"
+    },
+    {
+      "term": "assign",
+      "definition": "To legally transfer one's rights or obligations under a contract to another party.",
+      "source": "gemini"
+    },
+    {
+      "term": "assignment for the benefit of creditors",
+      "definition": "A legal process where an insolvent debtor transfers assets to a trustee, who then distributes them among creditors.",
+      "source": "gemini"
+    },
+    {
+      "term": "attached hereto",
+      "definition": "A legal phrase meaning 'included as an appendix or supplement to this document'.",
+      "source": "gemini"
+    },
+    {
+      "term": "claim",
+      "definition": "A formal request or demand for something due, or an assertion of a right.",
+      "source": "gemini"
+    },
+    {
+      "term": "conflict of law principles",
+      "definition": "Legal rules used by courts to determine which jurisdiction's laws should apply when a case involves parties or events from multiple states or countries.",
+      "source": "gemini"
+    },
+    {
+      "term": "copyright",
+      "definition": "The exclusive legal right to reproduce, publish, sell, or distribute an original work of authorship, such as a book, music, or software.",
+      "source": "gemini"
+    },
+    {
+      "term": "court of competent jurisdiction",
+      "definition": "A court that has the legal authority and power to hear and decide a particular type of case.",
+      "source": "gemini"
+    },
+    {
+      "term": "database protection",
+      "definition": "Legal rights granted to creators or compilers of databases, protecting their investment in the data or its structure.",
+      "source": "gemini"
+    },
+    {
+      "term": "defend",
+      "definition": "To protect someone or something against attack, or to legally represent a defendant in a lawsuit.",
+      "source": "gemini"
+    },
+    {
+      "term": "demand",
+      "definition": "A formal request for payment or action under a contract or legal right.",
+      "source": "gemini"
+    },
+    {
+      "term": "derivative works",
+      "definition": "New works created from or based on one or more existing works, such as a translation, adaptation, or dramatization.",
+      "source": "gemini"
+    },
+    {
+      "term": "duly authorized representatives",
+      "definition": "Individuals who have been properly given legal authority to act on behalf of an organization or another person.",
+      "source": "gemini"
+    },
+    {
+      "term": "duties",
+      "definition": "Legal or moral obligations that a person or entity is required to perform.",
+      "source": "gemini"
+    },
+    {
+      "term": "executed",
+      "definition": "When a contract has been fully signed by all parties, or when its terms have been fully performed.",
+      "source": "gemini"
+    },
+    {
+      "term": "hereby",
+      "definition": "A formal word meaning 'by this means' or 'by this document,' used to give legal effect to an action.",
+      "source": "gemini"
+    },
+    {
+      "term": "hereunder",
+      "definition": "A legal term meaning 'under this agreement' or 'in accordance with this document'.",
+      "source": "gemini"
+    },
+    {
+      "term": "infringing",
+      "definition": "Violating someone's legal rights, especially intellectual property rights like patents, copyrights, or trademarks.",
+      "source": "gemini"
+    },
+    {
+      "term": "insolvency",
+      "definition": "A financial state where an individual or organization cannot pay their debts as they become due.",
+      "source": "gemini"
+    },
+    {
+      "term": "legal power and authority",
+      "definition": "The legitimate right and capacity to perform certain actions or make decisions, often granted by law or a governing body.",
+      "source": "gemini"
+    },
+    {
+      "term": "legality",
+      "definition": "The state of being in accordance with the law.",
+      "source": "gemini"
+    },
+    {
+      "term": "levies",
+      "definition": "Taxes or fees imposed by a government or authority.",
+      "source": "gemini"
+    },
+    {
+      "term": "libelous",
+      "definition": "Containing a written or published false statement that is damaging to a person's reputation.",
+      "source": "gemini"
+    },
+    {
+      "term": "liquidation",
+      "definition": "The process of winding up a company or dissolving an estate by selling its assets to pay debts.",
+      "source": "gemini"
+    },
+    {
+      "term": "material breach",
+      "definition": "A serious violation of a contract's terms that goes to the essence of the agreement, substantially defeating its purpose.",
+      "source": "gemini"
+    },
+    {
+      "term": "non-exclusive license",
+      "definition": "A license that allows the licensee to use the intellectual property, but the licensor can also grant the same rights to other parties and continue to use it themselves.",
+      "source": "gemini"
+    },
+    {
+      "term": "non-sublicensable license",
+      "definition": "A type of permission to use something that cannot be passed on or re-granted to another party by the person who received the license.",
+      "source": "gemini"
+    },
+    {
+      "term": "non-transferable license",
+      "definition": "A license that cannot be sold, assigned, or otherwise moved to another party by the licensee.",
+      "source": "gemini"
+    },
+    {
+      "term": "patent",
+      "definition": "A government-granted right that gives an inventor exclusive rights to make, use, and sell an invention for a set period.",
+      "source": "gemini"
+    },
+    {
+      "term": "petition in bankruptcy",
+      "definition": "A formal document filed in court by an individual or organization to initiate bankruptcy proceedings.",
+      "source": "gemini"
+    },
+    {
+      "term": "privacy rights",
+      "definition": "The legal entitlement of individuals to control the collection, use, and disclosure of their personal information and to be free from unwarranted intrusion.",
+      "source": "gemini"
+    },
+    {
+      "term": "proceeding",
+      "definition": "A legal action or case in court.",
+      "source": "gemini"
+    },
+    {
+      "term": "proprietary",
+      "definition": "Relating to ownership, or characteristic of an owner, often referring to exclusive rights to something.",
+      "source": "gemini"
+    },
+    {
+      "term": "reasonable care",
+      "definition": "The degree of caution and concern an ordinarily prudent person would exercise under similar circumstances.",
+      "source": "gemini"
+    },
+    {
+      "term": "receivership",
+      "definition": "A legal process where a receiver is appointed by a court to manage a company's assets and operations, typically during insolvency or liquidation.",
+      "source": "gemini"
+    },
+    {
+      "term": "registered rights",
+      "definition": "Intellectual property rights, like patents or registered trademarks, that have been formally recorded with a government authority.",
+      "source": "gemini"
+    },
+    {
+      "term": "releases",
+      "definition": "To give up a legal claim, right, or obligation against another party.",
+      "source": "gemini"
+    },
+    {
+      "term": "remedies",
+      "definition": "Legal means by which a right is enforced or a violation of a right is prevented or compensated.",
+      "source": "gemini"
+    },
+    {
+      "term": "represents and warrants",
+      "definition": "A formal statement in a contract where a party affirms that certain facts are true and agrees to be legally responsible if they are not.",
+      "source": "gemini"
+    },
+    {
+      "term": "revocable license",
+      "definition": "A permission to use something that the grantor can withdraw or cancel at any time.",
+      "source": "gemini"
+    },
+    {
+      "term": "right",
+      "definition": "A legal or moral entitlement to have or obtain something, or to act in a certain way.",
+      "source": "gemini"
+    },
+    {
+      "term": "suit",
+      "definition": "A legal action or proceeding brought by one party against another in a court of law.",
+      "source": "gemini"
+    },
+    {
+      "term": "supersedes",
+      "definition": "To take the place of something previously in effect, making the former no longer valid.",
+      "source": "gemini"
+    },
+    {
+      "term": "taxing authorities",
+      "definition": "Government bodies or agencies responsible for assessing and collecting taxes.",
+      "source": "gemini"
+    },
+    {
+      "term": "theory of liability",
+      "definition": "The legal reason or argument presented by a plaintiff to establish that a defendant is legally responsible for their alleged harm.",
+      "source": "gemini"
+    },
+    {
+      "term": "title",
+      "definition": "Legal ownership of property or a right to something.",
+      "source": "gemini"
+    },
+    {
+      "term": "tortious material",
+      "definition": "Content or actions that constitute a civil wrong, such as defamation or privacy invasion, causing harm to another.",
+      "source": "gemini"
+    },
+    {
+      "term": "trade secret",
+      "definition": "Confidential business information that gives a company a competitive advantage and is protected from disclosure.",
+      "source": "gemini"
+    },
+    {
+      "term": "trademark",
+      "definition": "A recognizable symbol, word, or phrase legally registered or established by use to represent a company or product.",
+      "source": "gemini"
+    },
+    {
+      "term": "uncured",
+      "definition": "A defect or breach that has not been corrected or remedied within a specified timeframe.",
+      "source": "gemini"
+    },
+    {
+      "term": "unlawful",
+      "definition": "Not permitted by law; illegal.",
+      "source": "gemini"
+    },
+    {
+      "term": "unregistered rights",
+      "definition": "Intellectual property rights that exist automatically upon creation, such as copyright or common law trademark rights, without formal government registration.",
+      "source": "gemini"
+    }
+  ]
+}

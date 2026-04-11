@@ -1,0 +1,252 @@
+{
+  "sections": [
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "chapter": "I. PRELIMINARY",
+      "section_number": "1",
+      "section_title": "Short title, extent, application and commencement",
+      "text": "This Act regulates the conditions of employment in shops and establishments employing ten or more workers. It does not apply to manufacturing units governed by the Factories Act, 1948. It serves as a model for States and UTs to adopt.",
+      "keywords": ["short title", "applicability", "10 workers", "non-manufacturing"],
+      "document_types_applicable": ["Statutory Records", "HR Policy"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "section_number": "2",
+      "section_title": "Definitions",
+      "text": "Provides statutory definitions for terms including 'adult', 'employer', 'establishment', 'opened', 'spread-over', 'wages', and 'worker'.",
+      "keywords": ["definitions", "legal terms", "worker", "wages"],
+      "document_types_applicable": ["Internal Policy Definitions"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "section_number": "3",
+      "section_title": "Exemptions",
+      "text": "Lists exemptions including government offices, the Reserve Bank of India, and persons in confidential, supervisory, or managerial positions.",
+      "keywords": ["exemptions", "managerial", "supervisory", "government"],
+      "document_types_applicable": ["Managerial List", "Organizational Chart"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "section_number": "4",
+      "section_title": "Application of Act to other establishments",
+      "text": "The State Government may, by notification, apply the provisions of this Act to any other establishment or class of workers as deemed necessary.",
+      "keywords": ["extension", "government notification", "additional coverage"],
+      "document_types_applicable": ["Gazette Notification"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "chapter": "II. REGISTRATION",
+      "section_number": "5",
+      "section_title": "Registration of establishments",
+      "text": "Every establishment employing ten or more workers must register online. The authority shall issue a Labour Identification Number (LIN) upon successful application.",
+      "keywords": ["registration", "LIN", "online procedure", "10 workers"],
+      "document_types_applicable": ["Registration Certificate", "LIN Document"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "section_number": "6",
+      "section_title": "Cancellation of registration",
+      "text": "Procedures for the cancellation of registration if obtained by fraud or if the establishment ceases to operate.",
+      "keywords": ["cancellation", "closure", "revocation"],
+      "document_types_applicable": ["Cancellation Notice"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "chapter": "III. WORKING CONDITIONS",
+      "section_number": "7",
+      "section_title": "Freedom of operation",
+      "text": "Establishments may operate 365 days a year and determine their own opening and closing hours, subject to worker welfare and holiday rules.",
+      "keywords": ["24/7 operations", "365 days", "timings", "flexibility"],
+      "document_types_applicable": ["Notice of Timings", "Operational Policy"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "section_number": "8",
+      "section_title": "Notice of business hours",
+      "text": "The employer must display a notice of the hours of work, intervals for rest, and weekly holidays in a conspicuous place.",
+      "keywords": ["display", "conspicuous place", "notice", "working hours"],
+      "document_types_applicable": ["Notice Board Display", "Form M equivalent"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "section_number": "9",
+      "section_title": "Daily and weekly hours of work",
+      "text": "Adult workers are limited to nine hours a day and forty-eight hours a week. Skilled workers in IT/R&D may be exempt from these limits, subject to overtime caps.",
+      "keywords": ["9 hours", "48 hours", "IT sector", "skilled workers"],
+      "document_types_applicable": ["Attendance Register", "Employment Contract"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "section_number": "10",
+      "section_title": "Interval for rest",
+      "text": "A mandatory interval of at least half an hour after every five hours of continuous work.",
+      "keywords": ["rest interval", "break", "continuous work"],
+      "document_types_applicable": ["Shift Roster"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "section_number": "11",
+      "section_title": "Employment of women and night shifts",
+      "text": "Women may work night shifts (9 PM to 6 AM) with consent, provided the employer ensures safety, shelter, and transportation.",
+      "keywords": ["women safety", "night shift", "transport", "consent"],
+      "document_types_applicable": ["Night Shift Consent", "POSH Policy"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "section_number": "12",
+      "section_title": "Wages for overtime",
+      "text": "Overtime wages are double the ordinary rate. Overtime is capped at 125 hours per quarter.",
+      "keywords": ["overtime wages", "double pay", "125 hours limit"],
+      "document_types_applicable": ["Overtime Register", "Wage Slip"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "section_number": "13",
+      "section_title": "Weekly holiday",
+      "text": "Compulsory weekly rest day for every worker with no deduction from wages.",
+      "keywords": ["weekly holiday", "paid holiday", "rest day"],
+      "document_types_applicable": ["Weekly Holiday Notice"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "chapter": "IV. LEAVE AND HOLIDAYS",
+      "section_number": "14",
+      "section_title": "Attendance and Wage payment",
+      "text": "Employer must maintain attendance and ensure payment of wages as per the prescribed timeline.",
+      "keywords": ["attendance", "wage payment", "muster roll"],
+      "document_types_applicable": ["Payroll Register", "Attendance Log"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "section_number": "15",
+      "section_title": "Leave entitlements",
+      "text": "Entitles workers to 8 days casual leave, earned leave at 1 day per 20 worked (after 240 days), and 8 paid festival holidays.",
+      "keywords": ["casual leave", "earned leave", "festival holidays"],
+      "document_types_applicable": ["Leave Register", "Holiday Calendar"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "section_number": "16",
+      "section_title": "Compensatory Holiday",
+      "text": "Provision for granting compensatory holidays to workers deprived of any weekly holiday.",
+      "keywords": ["compensatory off", "weekly off", "substitution"],
+      "document_types_applicable": ["Comp-off Policy", "Holiday Register"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "section_number": "17",
+      "section_title": "Accumulation of Leave",
+      "text": "Allows workers to accumulate earned leave up to a maximum of 45 days.",
+      "keywords": ["leave accumulation", "earned leave", "carry forward"],
+      "document_types_applicable": ["Leave Policy", "Employee Handbook"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "chapter": "V. WELFARE AND HEALTH",
+      "section_number": "18",
+      "section_title": "Drinking water",
+      "text": "Mandatory provision and maintenance of sufficient supply of wholesome drinking water.",
+      "keywords": ["drinking water", "welfare", "potable water"],
+      "document_types_applicable": ["Welfare Facility Log"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "section_number": "19",
+      "section_title": "Lighting and Ventilation",
+      "text": "Requires adequate lighting and ventilation in every part of the establishment.",
+      "keywords": ["lighting", "ventilation", "work environment"],
+      "document_types_applicable": ["Health and Safety Audit"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "section_number": "20",
+      "section_title": "Precautions against fire",
+      "text": "Every establishment must take prescribed precautions to prevent and protect against fire.",
+      "keywords": ["fire safety", "prevention", "protection"],
+      "document_types_applicable": ["Fire NOC", "Safety Manual"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "section_number": "21",
+      "section_title": "Sanitation",
+      "text": "Mandatory separate latrine and urinal facilities for men and women.",
+      "keywords": ["sanitation", "latrines", "urinals"],
+      "document_types_applicable": ["Cleaning Log", "Facility Policy"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "section_number": "22",
+      "section_title": "Crèche, Canteen and First Aid",
+      "text": "Crèche required for 50+ workers. Groups of establishments may share common canteen or first-aid facilities.",
+      "keywords": ["crèche", "canteen", "first aid", "common facilities"],
+      "document_types_applicable": ["Welfare Record", "Infrastructure Agreement"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "chapter": "VI. RECORDS AND RETURNS",
+      "section_number": "23",
+      "section_title": "Registers and Records",
+      "text": "Every employer shall maintain registers and records as prescribed, including in electronic form.",
+      "keywords": ["records", "electronic registers", "maintenance"],
+      "document_types_applicable": ["Digital Muster Roll", "Wage Register"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "section_number": "24",
+      "section_title": "Annual Return",
+      "text": "Mandatory online submission of an annual return to the prescribed authority.",
+      "keywords": ["annual return", "compliance", "reporting"],
+      "document_types_applicable": ["Annual Return Form"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "chapter": "VII. ENFORCEMENT",
+      "section_number": "25",
+      "section_title": "Appointment of Facilitators",
+      "text": "Appropriate Government appoints Facilitators to advise on and enforce compliance.",
+      "keywords": ["Facilitator", "enforcement", "official appointment"],
+      "document_types_applicable": ["Government Notification"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "section_number": "26",
+      "section_title": "Powers and Duties of Facilitator",
+      "text": "Facilitators have powers to enter premises, examine registers, and take statements to verify compliance.",
+      "keywords": ["inspection", "examination", "entry and search"],
+      "document_types_applicable": ["Inspection Report"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "section_number": "27",
+      "section_title": "Opportunity for Compliance",
+      "text": "Facilitators provide an opportunity to the employer to rectify irregularities before proceeding with penalties.",
+      "keywords": ["rectification", "compliance window", "notice"],
+      "document_types_applicable": ["Notice of Irregularity"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "chapter": "VIII. PENALTIES AND MISCELLANEOUS",
+      "section_number": "28",
+      "section_title": "Offences and Penalties",
+      "text": "Contravention results in graded fines. Severe accidents due to negligence may lead to imprisonment or higher fines up to ₹1 lakh.",
+      "keywords": ["fines", "penalties", "negligence", "conviction"],
+      "document_types_applicable": ["Audit Report", "Legal Notice"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "section_number": "29",
+      "section_title": "Compounding of Offences",
+      "text": "Allows specified offences (other than those related to safety) to be compounded upon payment of a fee.",
+      "keywords": ["compounding", "settlement", "fine payment"],
+      "document_types_applicable": ["Compounding Form"]
+    },
+    {
+      "act": "Model Shops and Establishments (Regulation of Employment and Conditions of Service) Bill, 2016",
+      "section_number": "30",
+      "section_title": "Power to make rules",
+      "text": "The Appropriate Government may make rules for carrying out the purposes of this Act through the Official Gazette.",
+      "keywords": ["rule making", "Gazette", "Government power"],
+      "document_types_applicable": ["Official Rules Notification"]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "reportMissingModuleSource": "none",
+  "reportMissingImports": "none",
+  "reportUndefinedVariable": "none",
+  "exclude": [
+    "**/venv/**",
+    "**/__pycache__/**"
+  ]
+}

@@ -1,0 +1,55 @@
+## Overall Summary
+
+Innovatech Solutions shares proprietary software platform with the company and wants them to use them. The company will not reverse engineer, decompile, disassemble, or otherwise attempt to discover the source code or algorithms of the services they provide. 2.2. Restrictions. It must pay all taxes, levies, and duties, excluding taxes based solely on the Company's income.
+
+---
+
+## Section-by-Section Breakdown
+
+Introduction/Preamble
+
+Innovatech Solutions Inc. shares a proprietary software platform and related services with the company. The company owns them and wants them to use them. They agree to share the same rights, rights and definitions of the services they provide to the Subscriber.
+
+SECTION 1. DEFINITIONS
+
+Employees or contractors of the Subscribers will use the Services to provide them, including any updates, modifications, or other materials. 1.4. "Service Level Agreement" means any and all registered and unregistered rights granted, applied for or otherwise under any patent, copyright, trademark, database protection, and other intellectual property rights.
+
+SECTION 2. GRANT OF LICENSE AND USE OF SERVICES
+
+The Company grants the Subscriber a non-exclusive license to use the Services during the Term for its internal business operations only. 2.2. Restrictions. The company must not reverse engineer, decompile, disassemble, or otherwise attempt to discover the source code or underlying ideas or algorithms of the services.
+
+SECTION 3. SUBSCRIBER OBLIGATIONS
+
+The Subscriber is responsible for all activities that occur in Authorized User accounts and for the Authorised Users' compliance with this agreement. 3.2. Data Responsibility. The subscriber represents and warrants that it has obtained all necessary rights, releases, and permissions to provide all Subscribes' data to the Company. It will not use the Services to store or transmit infringing, libelous, or otherwise unlawful or tortious
+
+SECTION 4. FEES AND PAYMENT
+
+The Company must pay all taxes, levies, or duties, excluding taxes based solely on the Company's income. 4.4. Overdue Charges. The fees will be invoiced in advance and otherwise in accordance with the applicable Order Form.
+
+SECTION 5. TERM AND TERMINATION
+
+A party can terminate this Agreement for cause: (i) upon thirty (30) days written notice to the other party of a material breach if such breach remains uncured at the expiration of such period. 5.3. Effects of Termination. The Company will make Subscriber Data available for export for an extended period of 30 (30), after which the company will have no obligation to maintain or provide them.
+
+SECTION 6. CONFIDENTIALITY
+
+Subscriber Data, the Confidential Information of the Disclosing Party, The Receiving Party and the Conventional Information. The party will use the same degree of care that it uses to protect its own confidential information, whether it is confidential or not, for any purpose outside the scope of this Agreement.
+
+SECTION 7. INTELLECTUAL PROPERTY RIGHTS
+
+The Company owns and retains all right, title, and interest in and to the Services and all related software, content, or materials, including all intellectual property rights therein. 7.2. Subscriber Data. The company must own and share all rights, titles and interests.
+
+SECTION 8. WARRANTIES AND DISCLAIMERS
+
+EXPRESSLY PROVIDED HEREIN, NEITHER PARTY DISCLAIMS ALL IMPLIED WARRANTIES, including any WARRANTies of MERCHANTABILITY or FITNESS FOR aPARTICULAR PURPOSE, or NON-INFRINGEMENT. THE COMP
+
+SECTION 9. LIMITATION OF LIABILITY
+
+Either PARTY’s AGGREGATE LIABILITY based on or related to THIS AGREEMENT, or for any LOST PROFITS, REVENUES, OR FOR ANY INDIRECT, INCIDENTAL, CONSEQUENTIAL, COVER OR PUNITIVE DAMAGES.
+
+SECTION 10. INDEMNIFICATION
+
+The Company must defend the Subscriber against any claim, demand, lawsuit, or proceeding against the Company by a third party alleging that the use of the Services infringes the intellectual property rights of another party. 10.2. Indemnification by the subscriber. The company must keep the company informed of any claims made or brought against
+
+SECTION 11. GENERAL PROVISIONS
+
+Vivek Maurya | Innovatech Solutions Inc. | GPE: the State of California. This agreement is governed by and construed in accordance with its conflict of law principles. 11.2. Force Majeure.Neither party will be liable for any failure or delay in performance under this agreement, except for, but not limited to, acts of God, war, or natural disaster.

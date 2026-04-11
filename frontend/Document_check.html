@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LawDecodes - Document Health Check</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./chat.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="brand">LawDecodes</h1>
+            </div>
+            <div class="sidebar-content">
+                <!-- Upload new doc button (acts as "New Check") -->
+                <button id="newChatBtn" class="new-chat-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>New Check
+                </button>
+                <nav class="chat-history">
+                    <h4 class="history-title">Previous Checks</h4>
+                    <ul id="chatList" class="chat-list"></ul>
+                </nav>
+            </div>
+            <div class="sidebar-footer">
+                <a href="./profile.html" class="profile-link" title="Manage Profile">
+                    <div class="profile-section">
+                        <div class="avatar-container"><svg class="avatar" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" />
+                                <path d="M12 15C14.2091 15 16 13.2091 16 11C16 8.79086 14.2091 7 12 7C9.79086 7 8 8.79086 8 11C8 13.2091 9.79086 15 12 15Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M19.0002 19.5C19.0002 16.4624 15.8662 14 12.0002 14C8.13418 14 5.00024 16.4624 5.00024 19.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg></div>
+                        <div class="profile-info">
+                            <div id="username-display" class="username">Loading...</div>
+                            <div class="user-status">Standard Plan</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+        <main class="chat-area">
+            <header class="top-bar">
+                <div class="chat-meta"><span id="chatName" class="chat-name">Document Health Check</span><span id="saveStatus" class="save-status"></span></div>
+                <div class="top-bar-controls">
+                    <button id="theme-toggle-btn" class="icon-btn" title="Toggle theme"><svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></button>
+                    <a id="exitBtn" href="./MainHomePage.html" class="exit-btn">Exit</a>
+                </div>
+            </header>
+
+            <!-- Report area: reserved for output only -->
+            <div id="chatWindow" class="chat-window">
+                <div id="emptyChat" class="empty-chat-container">
+                    <div class="empty-chat-logo">LawDecodes</div>
+                    <h2>Document Health Check</h2>
+                    <p>Upload a legal document (DOCX, PDF, TXT) to get a full compliance report — clause detection, classification, violations, and missing clause analysis.</p>
+                    <label class="upload-cta-btn" for="fileInput">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
+                        Upload Document
+                    </label>
+                </div>
+            </div>
+
+            <!-- Simplified bottom bar: upload + doc-type only -->
+            <div class="chat-input-area">
+                <form id="chatInputForm" class="chat-input-form" onsubmit="return false;">
+                    <div class="input-wrapper">
+                        <label class="icon-btn file-upload-label" title="Upload document" for="fileInput">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
+                            <input type="file" id="fileInput" accept=".docx,.pdf,.txt,.png,.jpg,.jpeg,.bmp,.tiff" style="display:none;">
+                        </label>
+                        <select id="docTypeSelect" class="doc-type-select" title="Document type">
+                            <option value="employment_contract">Employment Contract</option>
+                            <option value="offer_letter">Offer Letter</option>
+                            <option value="nda">NDA</option>
+                            <option value="non_compete_agreement">Non-Compete Agreement</option>
+                            <option value="resignation">Resignation</option>
+                            <option value="consulting_agreement">Consulting Agreement</option>
+                            <option value="esop_agreement">ESOP Agreement</option>
+                            <option value="appraisal_letter">Appraisal Letter</option>
+                            <option value="internship_agreement">Internship Agreement</option>
+                            <option value="severance_agreement">Severance Agreement</option>
+                            <option value="posh_policy">POSH Policy</option>
+                            <option value="disciplinary_notice">Disciplinary Notice</option>
+                            <option value="relieving_letter">Relieving Letter</option>
+                        </select>
+                        <span class="upload-hint">Select document type then click 📎 to upload</span>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <style>
+        .doc-type-select {
+            appearance: none;
+            background: var(--bg-secondary, #f3f4f6);
+            border: 1px solid var(--border-color, #e5e7eb);
+            border-radius: 8px;
+            padding: 0.4rem 0.8rem;
+            font-size: 0.8rem;
+            color: var(--text-primary, #111);
+            cursor: pointer;
+            min-width: 160px;
+        }
+        .dark-mode .doc-type-select { background: #2d2d3a; border-color: #3d3d4a; color: #e5e7eb; }
+
+        .upload-hint {
+            font-size: 0.78rem;
+            color: var(--text-secondary, #6b7280);
+            margin-left: 0.5rem;
+            align-self: center;
+        }
+
+        /* CTA upload button inside empty state */
+        .upload-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            padding: 0.7rem 1.4rem;
+            background: linear-gradient(135deg, hsl(180,100%,35%), hsl(220,100%,50%));
+            color: #fff;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.2s;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+        }
+        .upload-cta-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+        /* Score badges */
+        .health-score-badge { display: inline-flex; flex-direction: column; align-items: center; padding: 0.8rem 1.5rem; border-radius: 12px; margin-bottom: 1rem; font-weight: 600; }
+        .health-score-badge .score-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.8; }
+        .health-score-badge .score-value { font-size: 1.8rem; line-height: 1.2; }
+        .score-good { background: rgba(34,197,94,0.15); color: #16a34a; }
+        .score-warn { background: rgba(234,179,8,0.15);  color: #ca8a04; }
+        .score-bad  { background: rgba(239,68,68,0.15);  color: #dc2626; }
+        .dark-mode .score-good { background: rgba(34,197,94,0.2);  color: #4ade80; }
+        .dark-mode .score-warn { background: rgba(234,179,8,0.2);  color: #facc15; }
+        .dark-mode .score-bad  { background: rgba(239,68,68,0.2);  color: #f87171; }
+
+        .report-content { white-space: pre-wrap; font-family: 'Inter', monospace; font-size: 0.88rem; line-height: 1.6; }
+
+        .time-badge { display: inline-block; margin-top: 0.5rem; padding: 0.2rem 0.6rem; font-size: 0.75rem; border-radius: 999px; background: rgba(99,102,241,0.15); color: #6366f1; font-weight: 500; }
+        .dark-mode .time-badge { background: rgba(129,140,248,0.2); color: #818cf8; }
+
+        .typing-label { font-size: 0.8rem; color: var(--text-secondary, #6b7280); margin-top: 0.3rem; }
+
+        /* "Fix Defective Clauses" CTA banner */
+        .clause-gen-banner {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.2rem;
+            padding: 0.9rem 1.2rem;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(99,102,241,0.12), rgba(139,92,246,0.12));
+            border: 1px solid rgba(99,102,241,0.25);
+        }
+        .dark-mode .clause-gen-banner { background: linear-gradient(135deg, rgba(99,102,241,0.18), rgba(139,92,246,0.18)); }
+        .clause-gen-banner p { font-size: 0.88rem; color: var(--text-secondary, #4b5563); flex: 1; }
+        .dark-mode .clause-gen-banner p { color: #9ca3af; }
+        .clause-gen-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.55rem 1.1rem;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.82rem;
+            text-decoration: none;
+            transition: opacity 0.2s, transform 0.2s;
+            white-space: nowrap;
+        }
+        .clause-gen-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        /* Sidebar history score chip */
+        .history-score {
+            font-size: 0.68rem;
+            font-weight: 600;
+            padding: 0.1rem 0.45rem;
+            border-radius: 999px;
+            margin-left: 0.35rem;
+        }
+        .hs-good { background: rgba(34,197,94,0.15); color: #16a34a; }
+        .hs-warn { background: rgba(234,179,8,0.15);  color: #ca8a04; }
+        .hs-bad  { background: rgba(239,68,68,0.15);  color: #dc2626; }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="./Document_check.js"></script>
+</body>
+</html>

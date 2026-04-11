@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LawDecodes - Clause Advisor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./chat.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="brand">LawDecodes</h1>
+            </div>
+            <div class="sidebar-content">
+                <button id="newChatBtn" class="new-chat-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>New Chat
+                </button>
+                <nav class="chat-history">
+                    <h4 class="history-title">History</h4>
+                    <ul id="chatList" class="chat-list"></ul>
+                </nav>
+            </div>
+            <div class="sidebar-footer">
+                <a href="./profile.html" class="profile-link" title="Manage Profile">
+                    <div class="profile-section">
+                        <div class="avatar-container"><svg class="avatar" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" />
+                                <path d="M12 15C14.2091 15 16 13.2091 16 11C16 8.79086 14.2091 7 12 7C9.79086 7 8 8.79086 8 11C8 13.2091 9.79086 15 12 15Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M19.0002 19.5C19.0002 16.4624 15.8662 14 12.0002 14C8.13418 14 5.00024 16.4624 5.00024 19.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg></div>
+                        <div class="profile-info">
+                            <div id="username-display" class="username">Loading...</div>
+                            <div class="user-status">Standard Plan</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+        <main class="chat-area">
+            <header class="top-bar">
+                <div class="chat-meta"><span id="chatName" class="chat-name"></span><span id="saveStatus" class="save-status"></span></div>
+                <div class="top-bar-controls">
+                    <button id="theme-toggle-btn" class="icon-btn" title="Toggle theme">
+                        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    </button>
+                    <a id="exitBtn" href="./MainHomePage.html" class="exit-btn">Exit</a>
+                </div>
+            </header>
+
+            <div id="chatWindow" class="chat-window">
+                <div id="emptyChat" class="empty-chat-container">
+                    <div class="empty-chat-logo">LawDecodes</div>
+                    <h2>Clause Advisor</h2>
+                    <p>Ask about any legal clause — what it means, how it should be structured, or what Indian law says about it.</p>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <form id="chatInputForm" class="chat-input-form" onsubmit="return false;">
+                    <div class="input-wrapper">
+                        <input type="text" id="chatInput" placeholder="Ask about a clause or describe what you need..." required style="padding-left: 1rem;">
+                    </div>
+                    <button type="submit" class="send-btn icon-btn" title="Send">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <style>
+        /* Imported-context banner (Mode A — redirect from Document_check) */
+        .imported-context-banner {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin: 0 1.5rem 1rem;
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(249,115,22,0.1), rgba(234,179,8,0.1));
+            border: 1px solid rgba(249,115,22,0.25);
+            font-size: 0.85rem;
+        }
+        .dark-mode .imported-context-banner { background: linear-gradient(135deg, rgba(249,115,22,0.15), rgba(234,179,8,0.15)); }
+        .imported-context-banner strong { color: #c2410c; }
+        .dark-mode .imported-context-banner strong { color: #fb923c; }
+        .defective-clause-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin: 0.15rem;
+        }
+        .pill-violation { background: rgba(239,68,68,0.12); color: #dc2626; border: 1px solid rgba(239,68,68,0.2); }
+        .pill-warning   { background: rgba(234,179,8,0.12);  color: #ca8a04; border: 1px solid rgba(234,179,8,0.2); }
+        .pill-advisory  { background: rgba(99,102,241,0.12); color: #6366f1; border: 1px solid rgba(99,102,241,0.2); }
+        .dark-mode .pill-violation { color: #f87171; }
+        .dark-mode .pill-warning   { color: #facc15; }
+        .dark-mode .pill-advisory  { color: #818cf8; }
+
+        /* Clause-gen sidebar: 🔗 icon for redirect-sourced sessions */
+        .redirect-badge { font-size: 0.7rem; opacity: 0.7; margin-left: 0.25rem; }
+
+        .time-badge { display: inline-block; margin-top: 0.5rem; padding: 0.2rem 0.6rem; font-size: 0.75rem; border-radius: 999px; background: rgba(99,102,241,0.15); color: #6366f1; font-weight: 500; }
+        .dark-mode .time-badge { background: rgba(129,140,248,0.2); color: #818cf8; }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="./Clause_generation.js"></script>
+</body>
+</html>

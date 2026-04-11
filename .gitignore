@@ -1,0 +1,101 @@
+# ═══════════════════════════════════════════════════
+#  LawDecodes — .gitignore
+#  Generated after full directory analysis
+# ═══════════════════════════════════════════════════
+
+# ─── Python virtual environments ────────────────────
+venv/
+.venv/
+env/
+# Covers nested venvs (Test_mistral/venv, RAG Model/venv, etc.)
+**/venv/
+**/.venv/
+
+# ─── Python cache & compiled files ─────────────────
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.pdb
+
+# ─── Environment / secrets ──────────────────────────
+.env
+**/.env
+*.env.local
+*.env.production
+
+# ─── Logs ───────────────────────────────────────────
+*.log
+orchestrator.log
+backend/orchestrator.log
+RAG\ Model/orchestrator.log
+
+# ─── Uploaded user files (runtime artefacts) ────────
+backend/uploads/
+Extraction_Pipeline/summarized_form/
+summary/outputs/
+
+# ─── Model training artefacts ───────────────────────
+summary/models/
+summary/training/
+summary/data/
+
+# ─── Vector stores & indices (large binary files) ───
+**/vector_store/
+RAG\ Model/cache/
+Test_mistral/cache/
+Test_mistral/data/
+backend/cache/
+backend/data/
+
+# ─── Knowledge base clause cache ────────────────────
+# (keep source JSONs, exclude generated binary indices if they ever appear)
+# knowledge_base/clause_kb/ is now included to push JSONs.
+# We only ignore binary indices here:
+knowledge_base/clause_kb/*.index
+knowledge_base/clause_kb/*.faiss
+knowledge_base/clause_kb/*.pkl
+
+# ─── Test_mistral — large generated files ───────────
+Test_mistral/legal_graph.html
+Test_mistral/DOCUMENT_CHECK/**/cache/
+
+# ─── RAG Model — egg-info & setup artefacts ─────────
+RAG\ Model/legal_rag_chatbot.egg-info/
+RAG\ Model/src/__pycache__/
+
+# ─── IDE / OS artefacts ─────────────────────────────
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Zip archives ───────────────────────────────────
+*.zip
+summary.zip
+frontend.zip
+backend.zip
+Extraction_Pipeline.zip
+
+# ─── Compressed test files ──────────────────────────
+Legal\ Files\ for\ testing/**/*.zip
+Legal\ Files\ for\ testing/**/*.zip/
+
+# ─── Pytest cache ────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ─── jupyter notebooks checkpoints ──────────────────
+.ipynb_checkpoints/
+
+# ─── Type checking config (keep pyrightconfig.json) ──
+# pyrightconfig.json is kept intentionally (suppresses IDE noise)
