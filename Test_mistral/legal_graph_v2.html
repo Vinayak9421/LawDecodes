@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LawDecodes — Legal Knowledge Graph</title>
+  <meta name="description" content="Interactive legal knowledge graph for Indian corporate and labour laws — LawDecodes">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" crossorigin="anonymous">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" crossorigin="anonymous"></script>
+  <script src="graph_data.js"></script>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html,body{height:100%;overflow:hidden;font-family:'Inter',sans-serif;background:#07071a;color:#e0e0ff;display:flex;flex-direction:column;}
+
+    /* HEADER */
+    header{
+      flex-shrink:0;
+      background:rgba(10,10,30,.97);
+      border-bottom:1px solid rgba(100,100,255,.18);
+      padding:10px 20px;
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      backdrop-filter:blur(12px);
+      z-index:200;
+    }
+    .hdr-brand{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+    .hdr-logo{
+      font-size:1.3rem;font-weight:700;
+      background:linear-gradient(90deg,#818cf8,#a78bfa,#c084fc);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    }
+    .hdr-sub{font-size:.68rem;color:rgba(160,160,255,.45);letter-spacing:.4px;}
+    .hdr-search{display:flex;gap:8px;align-items:center;flex:1;justify-content:center;}
+    #search-input{
+      background:rgba(255,255,255,.06);border:1px solid rgba(120,120,255,.28);
+      border-radius:8px;padding:7px 14px;color:#e0e0ff;
+      font-family:'Inter',sans-serif;font-size:.82rem;width:280px;outline:none;
+      transition:all .25s;
+    }
+    #search-input:focus{border-color:rgba(130,130,255,.7);background:rgba(255,255,255,.09);box-shadow:0 0 0 3px rgba(120,120,255,.12);}
+    #search-input::placeholder{color:rgba(160,160,255,.35);}
+    .btn{
+      background:linear-gradient(135deg,#5b5fc7,#7c82f0);border:none;border-radius:8px;
+      padding:7px 15px;color:#fff;font-family:'Inter',sans-serif;font-size:.79rem;font-weight:500;
+      cursor:pointer;transition:all .25s;white-space:nowrap;
+    }
+    .btn:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(91,95,199,.45);}
+    .hdr-stats{display:flex;gap:20px;flex-shrink:0;}
+    .stat-item{text-align:center;min-width:48px;}
+    .stat-val{font-size:1.05rem;font-weight:700;color:#a78bfa;}
+    .stat-lbl{font-size:.6rem;color:rgba(170,170,255,.45);text-transform:uppercase;letter-spacing:.6px;}
+
+    /* LAYOUT */
+    .main{display:flex;flex:1;overflow:hidden;}
+
+    /* LEFT PANEL */
+    #left-panel{
+      width:210px;flex-shrink:0;
+      background:rgba(8,8,25,.93);
+      border-right:1px solid rgba(100,100,255,.13);
+      padding:13px 11px;overflow-y:auto;
+    }
+    .panel-title{
+      font-size:.64rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;
+      color:rgba(148,148,255,.52);margin-bottom:8px;padding-bottom:5px;
+      border-bottom:1px solid rgba(100,100,255,.11);
+    }
+    .panel-sec{margin-bottom:17px;}
+    .legend-item{
+      display:flex;align-items:center;gap:7px;margin-bottom:6px;
+      cursor:pointer;padding:5px 7px;border-radius:7px;border:1px solid transparent;
+      transition:all .2s ease;
+    }
+    .legend-item:hover{background:rgba(255,255,255,.05);border-color:rgba(100,100,255,.2);}
+    .legend-item.act-hidden{opacity:.28;}
+    .leg-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0;transition:box-shadow .3s;}
+    .leg-name{font-size:.72rem;color:#c0c0e0;line-height:1.3;}
+    .leg-cnt{font-size:.61rem;color:rgba(155,155,255,.38);}
+    .edge-row{display:flex;align-items:center;gap:8px;margin-bottom:7px;font-size:.71rem;color:#b0b0d0;}
+    .edge-swatch{width:26px;height:2px;border-radius:2px;}
+    .ctrl-btn{
+      width:100%;background:rgba(255,255,255,.055);border:1px solid rgba(100,100,255,.17);
+      border-radius:7px;padding:7px 10px;color:#b0b0d0;font-family:'Inter',sans-serif;
+      font-size:.74rem;cursor:pointer;margin-bottom:5px;text-align:left;transition:all .2s;
+    }
+    .ctrl-btn:hover{background:rgba(100,100,255,.14);border-color:rgba(100,100,255,.36);color:#e0e0ff;}
+
+    /* GRAPH */
+    #graph-wrap{flex:1;position:relative;overflow:hidden;}
+    #mynetwork{
+      width:100%;height:100%;
+      background:radial-gradient(ellipse at 38% 48%,#0d0d2c 0%,#07071a 60%,#040410 100%);
+    }
+
+    /* LOADING */
+    #loadingBar{
+      position:absolute;inset:0;
+      background:rgba(5,5,18,.94);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      z-index:50;transition:opacity .55s ease;
+    }
+    #loadingBar.done{opacity:0;pointer-events:none;}
+    .ld-logo{
+      font-size:1.85rem;font-weight:700;letter-spacing:-.5px;
+      background:linear-gradient(90deg,#818cf8,#a78bfa);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+      margin-bottom:26px;
+    }
+    .ld-track{width:290px;height:5px;background:rgba(255,255,255,.09);border-radius:10px;overflow:hidden;margin-bottom:12px;}
+    #bar{height:100%;background:linear-gradient(90deg,#5b5fc7,#a78bfa,#c084fc);border-radius:10px;width:0%;transition:width .12s;}
+    #loadingText{font-size:.79rem;color:rgba(168,168,255,.5);}
+
+    /* EDGE TOAST */
+    #edge-toast{
+      position:absolute;bottom:16px;left:50%;transform:translateX(-50%);
+      background:rgba(12,12,40,.96);border:1px solid rgba(255,140,0,.33);
+      border-radius:10px;padding:7px 18px;font-size:.75rem;color:#ffd580;
+      display:none;z-index:20;pointer-events:none;
+      backdrop-filter:blur(8px);white-space:nowrap;
+      animation:fadeup .3s ease;
+    }
+    @keyframes fadeup{from{opacity:0;transform:translateX(-50%) translateY(6px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
+
+    /* RIGHT PANEL */
+    #right-panel{
+      width:272px;flex-shrink:0;
+      background:rgba(8,8,25,.93);
+      border-left:1px solid rgba(100,100,255,.13);
+      padding:14px 14px;overflow-y:auto;display:flex;flex-direction:column;
+    }
+    #node-placeholder{
+      flex:1;display:flex;flex-direction:column;align-items:center;
+      justify-content:center;text-align:center;
+      color:rgba(155,155,255,.27);font-size:.79rem;gap:10px;
+    }
+    .ph-icon{font-size:2.2rem;opacity:.3;}
+    #node-content{display:none;}
+    .act-badge{
+      display:inline-block;padding:3px 10px;border-radius:20px;
+      font-size:.65rem;font-weight:600;margin-bottom:10px;
+    }
+    .sec-num{font-size:1.42rem;font-weight:700;color:#a78bfa;margin-bottom:3px;}
+    .sec-title{font-size:.84rem;font-weight:600;color:#e0e0ff;margin-bottom:11px;line-height:1.4;}
+    .sec-excerpt{
+      font-size:.75rem;color:rgba(192,192,255,.58);line-height:1.65;
+      border-left:2px solid rgba(120,120,255,.32);padding-left:9px;margin-bottom:12px;
+    }
+    .kw-wrap{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;}
+    .kw-tag{
+      background:rgba(100,100,255,.12);border:1px solid rgba(100,100,255,.21);
+      border-radius:12px;padding:2px 8px;font-size:.65rem;color:rgba(188,188,255,.62);
+    }
+    .conn-info{font-size:.71rem;color:rgba(155,155,255,.45);padding-top:8px;border-top:1px solid rgba(100,100,255,.1);}
+    .conn-info span{color:#a78bfa;font-weight:600;}
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar{width:3px;}
+    ::-webkit-scrollbar-thumb{background:rgba(100,100,255,.26);border-radius:2px;}
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="hdr-brand">
+    <div>
+      <div class="hdr-logo">⚖️ LawDecodes</div>
+      <div class="hdr-sub">Legal Knowledge Graph</div>
+    </div>
+  </div>
+  <div class="hdr-search">
+    <input type="text" id="search-input" placeholder="🔍  Search act or section..." oninput="searchGraph(this.value)">
+    <button class="btn" onclick="clearSearch()">Clear</button>
+  </div>
+  <div class="hdr-stats">
+    <div class="stat-item"><div class="stat-val" id="stat-nodes">—</div><div class="stat-lbl">Sections</div></div>
+    <div class="stat-item"><div class="stat-val" id="stat-edges">—</div><div class="stat-lbl">Connections</div></div>
+    <div class="stat-item"><div class="stat-val">8</div><div class="stat-lbl">Acts</div></div>
+  </div>
+</header>
+
+<div class="main">
+
+  <!-- LEFT PANEL -->
+  <div id="left-panel">
+    <div class="panel-sec">
+      <div class="panel-title">📚 Acts (click to toggle)</div>
+      <div id="legend-container"></div>
+    </div>
+    <div class="panel-sec">
+      <div class="panel-title">🔗 Edge Types</div>
+      <div class="edge-row"><div class="edge-swatch" style="background:#333366"></div>Same Act</div>
+      <div class="edge-row"><div class="edge-swatch" style="background:#FF8C00"></div>Cross-Act Link</div>
+      <div class="edge-row"><div class="edge-swatch" style="background:#00cc88"></div>Repeals / Supersedes</div>
+    </div>
+    <div class="panel-sec">
+      <div class="panel-title">🎮 Controls</div>
+      <button class="ctrl-btn" onclick="fitGraph()">🎯 Fit to Screen</button>
+      <button class="ctrl-btn" onclick="clusterByAct()">🗂️ Cluster by Act</button>
+      <button class="ctrl-btn" onclick="openAllClusters()">📖 Expand All</button>
+      <button class="ctrl-btn" onclick="toggleCrossAct()">🔗 Toggle Cross-Act</button>
+    </div>
+  </div>
+
+  <!-- GRAPH -->
+  <div id="graph-wrap">
+    <div id="mynetwork"></div>
+    <div id="loadingBar">
+      <div class="ld-logo">⚖️ LawDecodes</div>
+      <div class="ld-track"><div id="bar"></div></div>
+      <div id="loadingText">Building knowledge graph…</div>
+    </div>
+    <div id="edge-toast"></div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div id="right-panel">
+    <div class="panel-title" style="margin-bottom:13px;">📋 Section Details</div>
+    <div id="node-placeholder">
+      <div class="ph-icon">📜</div>
+      <div>Click any node to view<br>section details</div>
+    </div>
+    <div id="node-content"></div>
+  </div>
+
+</div>
+
+<script>
+// ================================================================
+//  GLOBALS
+// ================================================================
+var network, data, options;
+var allNodes, allEdges, nodeColors;
+var clusteredByAct  = false;
+var crossActVisible = true;
+
+// Act colour registry (hex → display info)
+var ACT_COLORS = {
+  "#9B9BC8": {short:"IBC 2016",          name:"Insolvency & Bankruptcy Code, 2016"},
+  "#4ECDC4": {short:"Ind. Disputes",      name:"Industrial Disputes Act, 1947"},
+  "#45B7D1": {short:"Min. Wages",         name:"Minimum Wages Act, 1948"},
+  "#FFEAA7": {short:"Ind. Employment",    name:"Industrial Employment Act"},
+  "#FF6B6B": {short:"Wages 2017",         name:"Payment of Wages (Amend.) Act, 2017"},
+  "#FF69B4": {short:"Maternity Benefit",  name:"Maternity Benefit Act, 1961"},
+  "#96CEB4": {short:"Code on Wages",      name:"Code on Wages, 2019"},
+  "#DDA0DD": {short:"LLP Act",            name:"Limited Liability Partnership Act, 2008"}
+};
+
+// ================================================================
+//  BOOT — called after graph_data.js loads (nodes & edges vars set)
+// ================================================================
+window.onload = function() {
+  // graph_data.js provides: nodes (DataSet) — we rewrap in vis.DataSet
+  var visNodes = new vis.DataSet(nodes.get ? nodes.get() : nodes);
+  var visEdges = new vis.DataSet(edges.get ? edges.get() : edges);
+
+  // Fix LLP node colours (pyvis used #9B9BC8 for them too)
+  var llpFix = visNodes.get({filter:function(n){return n.id && n.id.startsWith('Llp Act');}});
+  llpFix.forEach(function(n){ visNodes.update({id:n.id, color:"#DDA0DD"}); });
+
+  // ---------------------------------------------------------------
+  //  CROSS-ACT EDGES
+  // ---------------------------------------------------------------
+  var xEdges = [
+    // Repeal chain
+    {arrows:"to", color:{color:"#00cc88",highlight:"#00ffaa"}, width:2.5,
+     from:"The Code on Wages, 2019_sec_69", to:"The Minimum Wages Act 1948_sec_27",
+     title:"<b>repeals</b>: Code on Wages 2019 repealed the Minimum Wages Act 1948"},
+    {arrows:"to", color:{color:"#00cc88",highlight:"#00ffaa"}, width:2.5,
+     from:"The Code on Wages, 2019_sec_69", to:"Wages 2017_sec_1",
+     title:"<b>supersedes</b>: Code on Wages 2019 consolidated the Wages Amendment Act 2017"},
+    {arrows:"to", color:{color:"#00cc88",highlight:"#00ffaa"}, width:2,
+     from:"Wages 2017_sec_2", to:"The Code on Wages, 2019_sec_69",
+     title:"<b>consolidated_into</b>: This section was later merged into the Code on Wages 2019"},
+
+    // IBC ↔ Labour
+    {arrows:"", color:{color:"#FF8C00",highlight:"#FFB347"}, width:2,
+     from:"The Insolvency And Bankruptcy Code, 2016_sec_53",
+     to:"The Industrial Disputes Act 1947_sec_25-I",
+     title:"<b>cross_act</b>: Workers' dues are priority operational-creditor claims in liquidation"},
+    {arrows:"", color:{color:"#FF8C00",highlight:"#FFB347"}, width:2,
+     from:"The Insolvency And Bankruptcy Code, 2016_sec_14",
+     to:"Maternity Benefit Act 1961_sec_29",
+     title:"<b>cross_act</b>: Moratorium affects ongoing employee benefit obligations"},
+    {arrows:"", color:{color:"#FF8C00",highlight:"#FFB347"}, width:2,
+     from:"The Insolvency And Bankruptcy Code, 2016_sec_25",
+     to:"The Minimum Wages Act 1948_sec_6",
+     title:"<b>cross_act</b>: Resolution Professional must ensure minimum wage compliance during CIRP"},
+    {arrows:"", color:{color:"#FF8C00",highlight:"#FFB347"}, width:2,
+     from:"The Insolvency And Bankruptcy Code, 2016_sec_178",
+     to:"Maternity Benefit Act 1961_sec_30",
+     title:"<b>cross_act</b>: Priority payment waterfall must account for maternity benefit dues"},
+
+    // LLP ↔ IBC
+    {arrows:"to", color:{color:"#FF8C00",highlight:"#FFB347"}, width:2,
+     from:"Llp Act 2008_sec_80",
+     to:"The Insolvency And Bankruptcy Code, 2016_sec_59",
+     title:"<b>cross_act</b>: LLP voluntary winding-up governed by IBC voluntary liquidation provisions"},
+
+    // Apprentices ↔ Min Wages
+    {arrows:"", color:{color:"#FF8C00",highlight:"#FFB347"}, width:2,
+     from:"The Apprentices Act,1961_sec_13",
+     to:"The Minimum Wages Act 1948_sec_27",
+     title:"<b>cross_act</b>: Apprentice stipend rates are benchmarked against minimum wage schedules"},
+
+    // Industrial relations cluster
+    {arrows:"", color:{color:"#FF8C00",highlight:"#FFB347"}, width:2,
+     from:"The Industrial Disputes Act 1947_sec_40",
+     to:"The Industrial Employment_sec_5",
+     title:"<b>cross_act</b>: Industrial disputes framework and employment standing orders are interlinked"},
+    {arrows:"", color:{color:"#FF8C00",highlight:"#FFB347"}, width:2,
+     from:"The Apprentices Act,1961_sec_9",
+     to:"The Industrial Employment_sec_7",
+     title:"<b>cross_act</b>: Apprentice practical training governed alongside industrial standing orders"},
+
+    // Code on Wages ↔ Maternity
+    {arrows:"", color:{color:"#FF8C00",highlight:"#FFB347"}, width:2,
+     from:"The Code on Wages, 2019_sec_69",
+     to:"Maternity Benefit Act 1961_sec_29",
+     title:"<b>cross_act</b>: Code on Wages 2019 umbrella intersects with maternity entitlements"}
+  ];
+
+  // Safety: only add where both nodes exist
+  var idx = {};
+  visNodes.get().forEach(function(n){ idx[n.id]=true; });
+  xEdges.forEach(function(e){
+    if(idx[e.from] && idx[e.to]) visEdges.add(e);
+  });
+
+  // ---------------------------------------------------------------
+  //  UPDATE STATS
+  // ---------------------------------------------------------------
+  document.getElementById('stat-nodes').textContent = visNodes.length;
+  document.getElementById('stat-edges').textContent  = visEdges.length;
+
+  // ---------------------------------------------------------------
+  //  STORE REFS
+  // ---------------------------------------------------------------
+  nodeColors = {};
+  allNodes = visNodes.get({returnType:"Object"});
+  for(var k in allNodes) nodeColors[k] = allNodes[k].color;
+  allEdges = visEdges.get({returnType:"Object"});
+  data = {nodes:visNodes, edges:visEdges};
+
+  // ---------------------------------------------------------------
+  //  BUILD LEGEND
+  // ---------------------------------------------------------------
+  buildLegend(visNodes);
+
+  // ---------------------------------------------------------------
+  //  VIS OPTIONS
+  // ---------------------------------------------------------------
+  options = {
+    nodes:{
+      shape:"dot", size:15,
+      font:{size:10,color:"#ffffff",face:"Inter,sans-serif"},
+      borderWidth:1.5, borderWidthSelected:3,
+      shadow:{enabled:true,color:"rgba(0,0,0,.6)",size:8,x:2,y:2}
+    },
+    edges:{
+      color:{inherit:false},
+      smooth:{type:"continuous",roundness:.35},
+      shadow:false
+    },
+    physics:{
+      enabled:true,
+      solver:"forceAtlas2Based",
+      forceAtlas2Based:{
+        gravitationalConstant:-32,
+        centralGravity:.004,
+        springLength:115,
+        springConstant:.016,
+        damping:.75,
+        avoidOverlap:.25
+      },
+      stabilization:{enabled:true,iterations:350,updateInterval:10}
+    },
+    interaction:{
+      hover:true, tooltipDelay:180,
+      hideEdgesOnDrag:true,
+      navigationButtons:false,
+      keyboard:true, multiselect:true
+    },
+    layout:{improvedLayout:false}
+  };
+
+  var container = document.getElementById('mynetwork');
+  network = new vis.Network(container, data, options);
+
+  // ---------------------------------------------------------------
+  //  LOADING PROGRESS
+  // ---------------------------------------------------------------
+  network.on("stabilizationProgress", function(p){
+    var pct = Math.round(p.iterations/p.total*100);
+    document.getElementById('bar').style.width = pct+'%';
+    document.getElementById('loadingText').textContent = 'Building layout… '+pct+'%';
+  });
+  network.once("stabilizationIterationsDone", function(){
+    document.getElementById('bar').style.width = '100%';
+    document.getElementById('loadingText').textContent = 'Ready!';
+    network.setOptions({physics:{enabled:false}});
+    setTimeout(function(){
+      document.getElementById('loadingBar').classList.add('done');
+      setTimeout(function(){document.getElementById('loadingBar').style.display='none';}, 600);
+    }, 500);
+  });
+
+  // ---------------------------------------------------------------
+  //  CLICK → detail / toast
+  // ---------------------------------------------------------------
+  network.on("click", function(p){
+    if(p.nodes.length > 0) showNodeDetail(p.nodes[0]);
+    else if(p.edges.length > 0) showEdgeToast(p.edges[0]);
+  });
+
+  // ---------------------------------------------------------------
+  //  HOVER → highlight neighbours
+  // ---------------------------------------------------------------
+  network.on("hoverNode", function(p){
+    network.canvas.frame.canvas.style.cursor = 'pointer';
+    highlightNeighbours(p.node);
+  });
+  network.on("blurNode", function(){
+    network.canvas.frame.canvas.style.cursor = 'default';
+    resetHighlight();
+  });
+};
+
+// ================================================================
+//  HIGHLIGHT NEIGHBOURS
+// ================================================================
+function highlightNeighbours(nodeId){
+  var connected = network.getConnectedNodes(nodeId);
+  var all = data.nodes.getIds();
+  var upd = [];
+  all.forEach(function(id){
+    if(id === nodeId)              upd.push({id:id, opacity:1,   size:22});
+    else if(connected.indexOf(id)!==-1) upd.push({id:id, opacity:.88, size:18});
+    else                                upd.push({id:id, opacity:.1,  size:12});
+  });
+  data.nodes.update(upd);
+}
+function resetHighlight(){
+  var upd = data.nodes.getIds().map(function(id){return{id:id,opacity:1,size:15};});
+  data.nodes.update(upd);
+}
+
+// ================================================================
+//  SEARCH
+// ================================================================
+function searchGraph(q){
+  if(!q || q.length < 2){ resetHighlight(); return; }
+  q = q.toLowerCase();
+  var hits = [];
+  var upd  = [];
+  data.nodes.get().forEach(function(n){
+    var match = (n.label||'').toLowerCase().indexOf(q)!==-1 || (n.title||'').toLowerCase().indexOf(q)!==-1;
+    if(match) hits.push(n.id);
+    upd.push({id:n.id, opacity: match?1:.08, size: match?22:11});
+  });
+  data.nodes.update(upd);
+  if(hits.length && hits.length < 40)
+    network.fit({nodes:hits, animation:{duration:700,easingFunction:'easeInOutQuad'}});
+}
+function clearSearch(){
+  document.getElementById('search-input').value = '';
+  resetHighlight();
+}
+function fitGraph(){
+  network.fit({animation:{duration:700,easingFunction:'easeInOutQuad'}});
+}
+
+// ================================================================
+//  NODE DETAIL PANEL
+// ================================================================
+function showNodeDetail(nodeId){
+  var n = data.nodes.get(nodeId);
+  if(!n) return;
+  var raw    = n.title || '';
+  var actM   = raw.match(/<b>(.*?)<\/b>/);
+  var secM   = raw.match(/Section (.*?):<br>/);
+  var exM    = raw.match(/<i>(.*?)<\/i>/s);
+  var act    = actM ? actM[1] : 'Unknown Act';
+  var sec    = secM ? secM[1] : n.label;
+  var exRaw  = exM  ? exM[1].replace(/<[^>]*>/g,'') : '';
+  var excerpt= exRaw.trim().substring(0,340) + (exRaw.length>340?'…':'');
+  var kws    = exRaw.replace(/[^a-zA-Z ]/g,' ').split(/\s+/)
+                    .filter(function(w){return w.length>5;}).slice(0,10);
+  var color  = typeof n.color==='string' ? n.color : '#9B9BC8';
+  var connCount = network.getConnectedNodes(nodeId).length;
+
+  document.getElementById('node-placeholder').style.display = 'none';
+  var c = document.getElementById('node-content');
+  c.style.display = 'block';
+  c.innerHTML =
+    '<span class="act-badge" style="background:'+color+'22;border:1px solid '+color+'55;color:'+color+'">'+act+'</span><br>'+
+    '<div class="sec-num">'+n.label+'</div>'+
+    '<div class="sec-title">Section '+sec+'</div>'+
+    '<div class="sec-excerpt">'+excerpt+'</div>'+
+    '<div class="kw-wrap">'+kws.map(function(k){return'<span class="kw-tag">'+k+'</span>';}).join('')+'</div>'+
+    '<div class="conn-info">Connected to <span>'+connCount+'</span> nodes</div>';
+}
+
+// ================================================================
+//  EDGE TOAST
+// ================================================================
+function showEdgeToast(edgeId){
+  var e = data.edges.get(edgeId);
+  if(!e) return;
+  var toast = document.getElementById('edge-toast');
+  var raw   = (e.title||'connected').replace(/<[^>]*>/g,' ');
+  toast.textContent = '🔗 ' + raw;
+  toast.style.display = 'block';
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function(){toast.style.display='none';}, 3800);
+}
+
+// ================================================================
+//  LEGEND
+// ================================================================
+function buildLegend(visNodes){
+  var counts = {};
+  visNodes.get().forEach(function(n){
+    var c = typeof n.color==='string' ? n.color : (n.color&&n.color.background?n.color.background:'#9B9BC8');
+    counts[c] = (counts[c]||0)+1;
+  });
+  var wrap = document.getElementById('legend-container');
+  wrap.innerHTML = '';
+  Object.keys(ACT_COLORS).forEach(function(color){
+    var cnt = counts[color]||0;
+    if(!cnt) return;
+    var info = ACT_COLORS[color];
+    var div  = document.createElement('div');
+    div.className = 'legend-item';
+    div.dataset.color = color;
+    div.dataset.vis   = '1';
+    div.innerHTML =
+      '<div class="leg-dot" style="background:'+color+';box-shadow:0 0 6px '+color+'88"></div>'+
+      '<div><div class="leg-name">'+info.short+'</div><div class="leg-cnt">'+cnt+' sections</div></div>';
+    div.onclick = function(){ toggleAct(color, div); };
+    wrap.appendChild(div);
+  });
+}
+function toggleAct(color, item){
+  var on = item.dataset.vis === '1';
+  var upd = [];
+  data.nodes.get().forEach(function(n){
+    var c = typeof n.color==='string' ? n.color : (n.color&&n.color.background?n.color.background:'');
+    if(c === color) upd.push({id:n.id, hidden:on});
+  });
+  data.nodes.update(upd);
+  item.dataset.vis = on ? '0' : '1';
+  item.classList.toggle('act-hidden', on);
+}
+
+// ================================================================
+//  CLUSTER BY ACT
+// ================================================================
+function clusterByAct(){
+  if(clusteredByAct){ openAllClusters(); return; }
+  var groups = {};
+  data.nodes.get().forEach(function(n){
+    var key = n.id.split('_sec_')[0];
+    if(!groups[key]) groups[key] = [];
+    groups[key].push(n.id);
+  });
+  Object.keys(groups).forEach(function(key){
+    if(groups[key].length < 2) return;
+    var sample = data.nodes.get(groups[key][0]);
+    var color  = typeof sample.color==='string' ? sample.color : '#9B9BC8';
+    var label  = key.replace(/^The /,'').replace(/,\s*\d{4}$/,'');
+    if(label.length > 22) label = label.substring(0,22)+'…';
+    network.cluster({
+      joinCondition:function(o){ return o.id && o.id.startsWith(key); },
+      clusterNodeProperties:{
+        id:'cluster_'+key,
+        label: label+'\n('+groups[key].length+' sections)',
+        color:{background:color, border:color, highlight:{background:color,border:'#fff'}},
+        size: Math.min(68, 22+groups[key].length*.4),
+        font:{size:13, color:'#fff', face:'Inter,sans-serif'},
+        shape:'dot',
+        shadow:{enabled:true, color:color+'66', size:24}
+      }
+    });
+  });
+  clusteredByAct = true;
+  network.fit({animation:{duration:800,easingFunction:'easeInOutQuad'}});
+}
+function openAllClusters(){
+  data.nodes.getIds().forEach(function(id){
+    if(network.isCluster && network.isCluster(id)) network.openCluster(id);
+  });
+  clusteredByAct = false;
+  network.fit({animation:{duration:800,easingFunction:'easeInOutQuad'}});
+}
+
+// ================================================================
+//  TOGGLE CROSS-ACT EDGES
+// ================================================================
+function toggleCrossAct(){
+  var upd = [];
+  data.edges.get().forEach(function(e){
+    var c = typeof e.color === 'string' ? e.color : (e.color && e.color.color ? e.color.color : '');
+    if(c==='#FF8C00'||c==='#00cc88') upd.push({id:e.id, hidden:crossActVisible});
+  });
+  data.edges.update(upd);
+  crossActVisible = !crossActVisible;
+}
+</script>
+</body>
+</html>
