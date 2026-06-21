@@ -1,0 +1,97 @@
+# =============================================================
+# LawDecodes — .gitignore
+# =============================================================
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+*.so
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.hypothesis/
+.pytest_cache/
+htmlcov/
+
+# --- Virtual Environments ---
+venv/
+env/
+ENV/
+.venv/
+.env/
+
+# --- Environment Variables & Secrets (NEVER COMMIT THESE) ---
+.env
+*.env
+backend/.env
+RAG Model/.env
+
+# --- Uploaded / Generated Files ---
+backend/uploads/
+Extraction_Pipeline/summarized_form/
+summary/outputs/
+
+# --- Model Weights & Checkpoints (Too large for git) ---
+summary/outputs/models/
+*.bin
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+model_weights/
+checkpoints/
+
+# --- ML / AI Caches ---
+RAG Model/cache/
+*.faiss
+*.pkl
+*.npy
+
+# --- Logs ---
+*.log
+orchestrator.log
+RAG Model/orchestrator.log
+
+# --- Archives / Zips ---
+*.zip
+*.tar.gz
+*.rar
+
+# --- Node (if any future frontend build tooling) ---
+node_modules/
+.npm
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- VS Code ---
+.vscode/settings.json
+.vscode/*.code-workspace
+
+# --- Egg Info ---
+*.egg-info/
+legal_rag_chatbot.egg-info/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+*.ipynb
+
+# --- Misc ---
+.antigravityignore
+tmp_read.py

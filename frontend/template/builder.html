@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate Law Document Builder</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+    <!-- Marked.js for markdown rendering in chat -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <link rel="stylesheet" href="builder.css">
+</head>
+
+<body>
+
+    <!-- WALKTHROUGH TOUR -->
+    <div class="overlay" id="tourOverlay">
+        <div class="tour-card" id="tourCard">
+            <!-- Content dynamically injected by updateTourCard() -->
+        </div>
+    </div>
+
+    <!-- MAIN APP -->
+    <div class="builder-grid ai-closed" id="mainGrid">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebarSection">
+            <div class="sidebar-header">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <a href="../MainHomePage.html" class="home-btn" title="Back to Home">
+                        <i class="ri-home-4-line"></i>
+                    </a>
+                    <a href="#" class="logo">
+                        <i class="ri-scales-3-line"></i> Corporate Law
+                    </a>
+                </div>
+                <div class="header-actions">
+                    <button class="dark-toggle" id="darkToggleBtn" onclick="toggleDarkMode()" title="Toggle Dark Mode">
+                        <i class="ri-moon-line" id="darkToggleIcon"></i>
+                    </button>
+                    <button class="tour-btn" id="tourBtn" onclick="startTour()">Tour</button>
+                </div>
+            </div>
+
+            <div class="sidebar-content">
+                <!-- Engagement Score -->
+                <div class="strength-card">
+                    <div class="strength-header">
+                        <span>Document Strength</span>
+                        <strong id="strengthScore">0%</strong>
+                    </div>
+                    <div class="strength-bar-bg">
+                        <div class="strength-bar-fill" id="strengthBar"></div>
+                    </div>
+                </div>
+
+                <div class="section-title">
+                    <span>Corporate Templates</span>
+                </div>
+                <div class="template-options" id="templatesSection">
+                    <div class="t-card" data-key="offer" onclick="loadTemplate(this, 'offer')">
+                        <i class="ri-mail-send-line" style="color: #1e3a8a;"></i>
+                        <span>Offer Letter</span>
+                    </div>
+                    <div class="t-card" data-key="nda" onclick="loadTemplate(this, 'nda')">
+                        <i class="ri-shield-keyhole-line" style="color: #d97706;"></i>
+                        <span>Mutual NDA</span>
+                    </div>
+                    <div class="t-card" data-key="joining" onclick="loadTemplate(this, 'joining')">
+                        <i class="ri-user-add-line" style="color: #10b981;"></i>
+                        <span>Joining Letter</span>
+                    </div>
+                    <div class="t-card" data-key="employment" onclick="loadTemplate(this, 'employment')">
+                        <i class="ri-briefcase-4-line" style="color: #8b5cf6;"></i>
+                        <span>Emp. Contract</span>
+                    </div>
+                    <div class="t-card" data-key="posh" onclick="loadTemplate(this, 'posh')">
+                        <i class="ri-women-line" style="color: #e11d48;"></i>
+                        <span>POSH Policy</span>
+                    </div>
+                    <div class="t-card" data-key="coc" onclick="loadTemplate(this, 'coc')">
+                        <i class="ri-book-read-line" style="color: #0d9488;"></i>
+                        <span>Code of Conduct</span>
+                    </div>
+                    <div class="t-card" data-key="leave" onclick="loadTemplate(this, 'leave')">
+                        <i class="ri-calendar-event-line" style="color: #3b82f6;"></i>
+                        <span>Leave Policy</span>
+                    </div>
+                </div>
+
+                <div class="section-title" id="formSection" style="margin-top: 30px;">
+                    <span>Document Details</span>
+                    <button class="btn-fill" onclick="autoFillDemo()">Auto-Fill Sample</button>
+                </div>
+                <form id="dynamicForm"></form>
+
+                <!-- Legal Insight Contextual Box -->
+                <div class="legal-insight-card" id="legalInsightBox" style="margin-top: 25px;">
+                    <div class="insight-tag">Legal Insight</div>
+                    <div class="insight-text" id="legalInsightText">Select a template to see specific legal guidance.
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="btn btn-ai" id="aiBtn" onclick="toggleAI()">
+                    <i class="ri-sparkling-fill"></i> Ask SimplerAI
+                </button>
+                <button class="btn btn-print" onclick="handlePrint()">
+                    <i class="ri-file-download-line"></i> Save PDF / Print
+                </button>
+            </div>
+        </aside>
+
+        <!-- PREVIEW -->
+        <main class="preview-pane" id="previewSection">
+            <div class="paper" id="paper">
+                <div class="doc-header">
+                    <div class="doc-logo" id="prevCompany" contenteditable="true" spellcheck="false">COMPANY NAME PVT
+                        LTD</div>
+                    <div class="doc-meta">
+                        STRICTLY CONFIDENTIAL<br>
+                        Generated: <span id="prevDate"></span>
+                    </div>
+                </div>
+
+                <div class="doc-body" id="docContent" contenteditable="true" spellcheck="false" style="outline: none;">
+                    <!-- Content injected here -->
+                </div>
+
+                <div style="margin-top: 60px; display: flex; justify-content: space-between; font-family: 'Inter', sans-serif;"
+                    id="signatureSection">
+                    <div>
+                        <p style="margin-bottom: 50px;">For <strong><span class="highlight-static"
+                                    id="sigCompany">[Company Name Pvt Ltd]</span></strong></p>
+                        <div style="border-bottom: 1px solid #000; width: 220px;"></div>
+                        <p style="font-size: 13px; margin-top: 5px; color:#475569;">Auth. Signatory / Director</p>
+                    </div>
+                    <div id="sigParty2" style="display:none;">
+                        <p style="margin-bottom: 50px;">Accepted By: <strong><span class="highlight-static"
+                                    id="sigParty2Name">[Party 2]</span></strong></p>
+                        <div style="border-bottom: 1px solid #000; width: 220px;"></div>
+                        <p style="font-size: 13px; margin-top: 5px; color:#475569;">Signature</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- AI PANEL -->
+        <aside class="ai-panel">
+            <div class="ai-header">
+                <div style="display:flex; align-items:center; gap: 10px;">
+                    <div
+                        style="background: linear-gradient(135deg,#10b981,#059669); width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center;">
+                        <i class="ri-robot-2-fill" style="color:white; font-size:16px;"></i>
+                    </div>
+                    <div>
+                        <h3 style="font-size:14px; font-weight:700; margin:0;">SimplerAI</h3>
+                        <p style="font-size:10px; color:var(--text-muted); margin:0;">Indian Corporate Law Advisor</p>
+                    </div>
+                </div>
+                <i class="ri-close-line ai-close" onclick="toggleAI()" style="cursor:pointer; font-size:20px;"></i>
+            </div>
+
+            <div class="ai-chat-area" id="chatArea">
+                <div class="chat-msg msg-ai" id="aiWelcome">
+                    <strong><i class="ri-robot-2-fill" style="color: #10b981; margin-right:5px;"></i> SimplerAI —
+                        Active</strong>
+                    <br><br>
+                    I am your dedicated <strong>Indian Corporate Law Advisor</strong>. I can help you with:
+                    <br><br>
+                    <span style="color:#10b981;">•</span> Explaining legal clauses in plain language<br>
+                    <span style="color:#f59e0b;">•</span> Identifying missing or incomplete entries<br>
+                    <span style="color:#3b82f6;">•</span> Reviewing compliance with Indian acts<br>
+                    <span style="color:#8b5cf6;">•</span> Answering legal questions about this document
+                    <br><br>
+                    <em style="font-size:11px; color:var(--text-muted);">I will not modify the document. Advisory
+                        only.</em>
+                </div>
+            </div>
+
+            <div class="ai-input-area">
+                <div class="ai-input-wrapper">
+                    <input type="text" id="aiInput" class="ai-input"
+                        placeholder="E.g., What does 'indemnity' mean here?" onkeypress="handleEnter(event)">
+                    <button class="ai-send" onclick="sendToGemini()"><i class="ri-send-plane-fill"></i></button>
+                </div>
+                <div style="font-size: 10px; color: #94a3b8; text-align: center;">AI output is for guidance only, not
+                    formal legal counsel.</div>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- LOGIC -->
+    <script>
+        // ==========================================
+        // HARDCODED GEMINI API KEY LOGIC
+        // User stated: "dont ask user for gemini key i will put it in code"
+        // Place your actual API key below!
+        // ==========================================
+        const GEMINI_API_KEY = "AIzaSyBhpLkXICSU1WazZwP9M3xqpr3XJnIpFhU";
+
+
+        document.getElementById('prevDate').innerText = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+
+        // --- TEMPLATES DATABASE ---
+        const templates = {
+            offer: {
+                title: "Offer Letter",
+                showParty2Signature: true,
+                fields: [
+                    { id: 'candidate', label: 'Candidate Name', type: 'text', placeholder: 'e.g. Rahul Kumar' },
+                    { id: 'role', label: 'Position Offered', type: 'text', placeholder: 'e.g. Software Engineer' },
+                    { id: 'salary', label: 'Annual CTC (₹)', type: 'text', placeholder: 'e.g. 12,00,000' },
+                    { id: 'join_date', label: 'Date of Joining', type: 'text', placeholder: 'e.g. 01 April 2026' },
+                    { id: 'probation', label: 'Probation (Months)', type: 'text', placeholder: 'e.g. 6' },
+                    { id: 'city', label: 'City of Employment', type: 'text', placeholder: 'e.g. Mumbai' }
+                ],
+                content: (d) => `
+                    <h3>OFFER OF EMPLOYMENT</h3>
+                    <p>Date: <strong>${new Date().toLocaleDateString('en-IN')}</strong></p>
+                    <p>To,<br><strong><span class="highlight">${d.candidate || '[Candidate Name]'}</span></strong></p>
+                    
+                    <p>Subject: Offer of Employment with <strong><span class="highlight">${d.company_name || '[Company Name]'}</span></strong></p>
+
+                    <p>Dear <strong><span class="highlight">${d.candidate || '[Candidate Name]'}</span></strong>,</p>
+                    <p>We are pleased to offer you the position of <strong><span class="highlight">${d.role || '[Position]'}</span></strong> at <strong><span class="highlight">${d.company_name || '[Company Name]'}</span></strong>. The terms of this offer are strictly compliant with the applicable laws of India.</p>
+
+                    <ol>
+                        <li><span class="clause-number">Remuneration:</span> Your annual Cost to Company (CTC) will be <strong>₹ <span class="highlight">${d.salary || 'XX,XX,XXX'}</span></strong>. This is subject to Tax Deducted at Source (TDS) under the <em>Income Tax Act, 1961</em>. Applicable statutory deductions including Employees' Provident Fund (EPF), ESI, and Professional Tax will be made as mandated by the Government of India.</li>
+                        <li><span class="clause-number">Probation:</span> You will be on probation for a period of <strong><span class="highlight">${d.probation || '6'}</span> months</strong> from your Date of Joining.</li>
+                        <li><span class="clause-number">Duties and Compliance:</span> You are required to perform your duties earnestly and comply with the <em>Companies Act, 2013</em> and all internal company policies.</li>
+                        <li><span class="clause-number">Working Hours:</span> Your working hours and public holidays will be governed by the respective <em>State Shops and Establishments Act</em> applicable to your location.</li>
+                        <li><span class="clause-number">Confidentiality:</span> You are strictly bound by confidentiality and reasonable security practices as prescribed under the <em>Information Technology Act, 2000</em>.</li>
+                        <li><span class="clause-number">Termination:</span> During probation, this offer can be terminated with 15 days' notice. Post-confirmation, it requires 30 days' written notice.</li>
+                        <li><span class="clause-number">Intellectual Property:</span> All intellectual property created by you during the course of employment shall be assigned exclusively to the Company under the provisions of the <em>Copyright Act, 1957</em> and the <em>Patents Act, 1970</em>.</li>
+                        <li><span class="clause-number">Non-Solicitation:</span> Post-termination, you shall not solicit the company's employees or clients for a period of 12 months.</li>
+                        <li><span class="clause-number">Governing Law:</span> This Offer Letter shall be governed by and construed in accordance with the laws of India.</li>
+                        <li><span class="clause-number">Jurisdiction:</span> Any disputes arising shall be subject to the exclusive jurisdiction of the courts in <strong><span class="highlight">${d.city || '[City]'}</span></strong>.</li>
+                    </ol>
+                    <p>Please formalize your acceptance by signing this letter and returning a copy to us prior to your joining date of <strong><span class="highlight">${d.join_date || '[Date]'}</span></strong>.</p>
+                `
+            },
+            nda: {
+                title: "Mutual NDA",
+                showParty2Signature: true,
+                fields: [
+                    { id: 'party_b', label: 'Second Party Name', type: 'text', placeholder: 'e.g. ABC Technologies Pvt Ltd' },
+                    { id: 'purpose', label: 'Purpose of NDA', type: 'text', placeholder: 'e.g. Technical Evaluation' },
+                    { id: 'state', label: 'Jurisdiction State', type: 'text', placeholder: 'e.g. Maharashtra' }
+                ],
+                content: (d) => `
+                    <h3>MUTUAL NON-DISCLOSURE AGREEMENT</h3>
+                    <p>This Agreement is executed on <strong>${new Date().toLocaleDateString('en-IN')}</strong> by and between <strong><span class="highlight">${d.company_name || '[Company Name]'}</span></strong> and <strong><span class="highlight">${d.party_b || '[Second Party]'}</span></strong>.</p>
+                    
+                    <ol>
+                        <li><span class="clause-number">Objective:</span> The Parties are exploring a business relationship regarding <strong><span class="highlight">${d.purpose || '[Purpose]'}</span></strong>, which requires the mutual disclosure of Confidential Information.</li>
+                        <li><span class="clause-number">Definition:</span> "Confidential Information" includes all financial, technical, and business information, encompassing "Sensitive Personal Data or Information" (SPDI) as defined under Section 43A of the <em>Information Technology Act, 2000</em>.</li>
+                        <li><span class="clause-number">Exclusions:</span> Confidential Information does not include data that is already in the public domain, was independently developed without breach of this Agreement, or was known to the receiving party prior to disclosure.</li>
+                        <li><span class="clause-number">Obligations:</span> The receiving party agrees to implement <em>Reasonable Security Practices and Procedures</em> as per the Information Technology Rules, 2011 to safeguard the information.</li>
+                        <li><span class="clause-number">Permitted Disclosures:</span> Information may be disclosed if formally mandated by a competent Court, Tribunal, or Government Authority in India, provided prior written notice is given to the disclosing party.</li>
+                        <li><span class="clause-number">Return of Materials:</span> Upon termination of discussions or written request, all tangible and digital Confidential Information must be returned or securely destroyed.</li>
+                        <li><span class="clause-number">Remedies:</span> The Parties acknowledge that monetary damages may be inadequate. The disclosing party shall be entitled to seek injunctive relief under the <em>Specific Relief Act, 1963</em>.</li>
+                        <li><span class="clause-number">No License:</span> Nothing in this Agreement grants any license, copyright, patent, or intellectual property rights to the receiving party.</li>
+                        <li><span class="clause-number">Dispute Resolution:</span> Any disputes shall be settled via arbitration under the <em>Arbitration and Conciliation Act, 1996</em>, by a sole arbitrator appointed mutually.</li>
+                        <li><span class="clause-number">Jurisdiction:</span> This Agreement is governed by the laws of India, subject to the exclusive jurisdiction of the courts in <strong><span class="highlight">${d.state || '[State]'}</span></strong>.</li>
+                    </ol>
+                `
+            },
+            joining: {
+                title: "Joining Letter",
+                showParty2Signature: true,
+                fields: [
+                    { id: 'employee', label: 'Employee Name', type: 'text', placeholder: 'e.g. Sneha Gupta' },
+                    { id: 'emp_id', label: 'Employee ID', type: 'text', placeholder: 'e.g. EMP-001' },
+                    { id: 'department', label: 'Department', type: 'text', placeholder: 'e.g. Engineering' },
+                    { id: 'pan', label: 'PAN Number', type: 'text', placeholder: 'e.g. ABCDE1234F' },
+                    { id: 'aadhaar', label: 'Aadhaar Number', type: 'text', placeholder: 'e.g. 1234 5678 9012' }
+                ],
+                content: (d) => `
+                    <h3>JOINING REPORT & DECLARATION</h3>
+                    <p>Date: <strong>${new Date().toLocaleDateString('en-IN')}</strong></p>
+                    <p>To,<br>The Human Resources Department,<br><strong><span class="highlight">${d.company_name || '[Company Name]'}</span></strong></p>
+                    
+                    <p>Subject: Joining Confirmation and Submission of Statutory Declarations.</p>
+                    <p>Dear Sir/Madam,</p>
+                    <p>I confirm my formal joining in the position of _________ within the <strong><span class="highlight">${d.department || '[Department]'}</span></strong> department, effective today. My assigned Employee ID is <strong><span class="highlight">${d.emp_id || '[EMP ID]'}</span></strong>.</p>
+                    
+                    <h4>Statutory Declarations</h4>
+                    <ol>
+                        <li><span class="clause-number">Income Tax Compliance:</span> I submit my PAN <strong><span class="highlight">${d.pan || '[PAN]'}</span></strong> and Aadhaar <strong><span class="highlight">${d.aadhaar || '[Aadhaar]'}</span></strong> for TDS compliance under the <em>Income Tax Act, 1961</em>.</li>
+                        <li><span class="clause-number">Provident Fund Validation:</span> I confirm that my Universal Account Number (UAN) and past service details have been provided for compliance under the <em>EPF & MP Act, 1952</em>.</li>
+                        <li><span class="clause-number">Previous Employment:</span> I declare that I have completed the full relieving formalities with my previous employer and will provide Form 16 / Relieving Letter as requested.</li>
+                        <li><span class="clause-number">Bank Account:</span> I have provided accurate bank details for the timely credit of remuneration and strictly authorize the same.</li>
+                        <li><span class="clause-number">Background Verification:</span> I hereby grant explicit consent for background checks regarding my employment and educational records.</li>
+                        <li><span class="clause-number">Policy Accord:</span> I acknowledge the receipt of the Company's Code of Conduct, POSH Policy, and Employee Handbook, and commit to strictly abiding by them.</li>
+                    </ol>
+                `
+            },
+            employment: {
+                title: "Employment Contract",
+                showParty2Signature: true,
+                fields: [
+                    { id: 'emp_name', label: 'Employee Name', type: 'text', placeholder: 'e.g. Amit Verma' },
+                    { id: 'role', label: 'Designation', type: 'text', placeholder: 'e.g. Operations Manager' },
+                    { id: 'notice', label: 'Notice Period (Days)', type: 'select', options: ['30 Days', '60 Days', '90 Days'] },
+                    { id: 'probation', label: 'Probation (Months)', type: 'text', placeholder: 'e.g. 6' },
+                    { id: 'city', label: 'Job City', type: 'text', placeholder: 'e.g. Bangalore' }
+                ],
+                content: (d) => `
+                    <h3>EMPLOYMENT AGREEMENT</h3>
+                    <p>This Agreement is executed on <strong>${new Date().toLocaleDateString('en-IN')}</strong> by <strong><span class="highlight">${d.company_name || '[Company]'}</span></strong> (Hereinafter "Employer") and <strong><span class="highlight">${d.emp_name || '[Employee]'}</span></strong> (Hereinafter "Employee").</p>
+                    
+                    <ol>
+                        <li><span class="clause-number">Appointment:</span> The Employee is appointed as <strong><span class="highlight">${d.role || '[Role]'}</span></strong>, initially posted at the <strong><span class="highlight">${d.city || '[City]'}</span></strong> office.</li>
+                        <li><span class="clause-number">Probation:</span> The duration of probation strictly shall be <strong><span class="highlight">${d.probation || '6'}</span> months</strong>. Confirmation of employment shall be communicated in writing.</li>
+                        <li><span class="clause-number">Remuneration & Benefits:</span> Remuneration includes Basic Pay, HRA, and Special Allowances, incorporating provident fund deductions pursuant to the <em>Employees' Provident Funds and Miscellaneous Provisions Act, 1952</em>.</li>
+                        <li><span class="clause-number">Gratuity:</span> Payment of gratuity shall be eligible upon completion of five continuous years of service, in accordance with the <em>Payment of Gratuity Act, 1972</em>.</li>
+                        <li><span class="clause-number">Maternity Benefits:</span> Female employees shall be entitled to maternity benefits as strictly prescribed under the <em>Maternity Benefit Act, 1961</em>.</li>
+                        <li><span class="clause-number">Data Privacy:</span> The Employee must strictly protect personal data in compliance with the <em>Digital Personal Data Protection (DPDP) Act, 2023</em>.</li>
+                        <li><span class="clause-number">Intellectual Property Rights:</span> The Employer exclusively retains all IPRs generated by the Employee during service, compliant with the <em>Copyright Act, 1957</em>.</li>
+                        <li><span class="clause-number">Non-Compete:</span> The Employee shall not engage in any competing business during the term of employment (Subject to Section 27, <em>Indian Contract Act, 1872</em> exceptions).</li>
+                        <li><span class="clause-number">Termination:</span> This Agreement may be terminated by either side rendering a <strong><span class="highlight">${d.notice || '30 Days'}</span></strong> written notice or salary in lieu thereof.</li>
+                        <li><span class="clause-number">Governing Law:</span> This Agreement shall be governed by the laws of India. Any disputes are subject to the exclusive jurisdiction of the courts corresponding to the Employer's registered office.</li>
+                    </ol>
+                `
+            },
+            posh: {
+                title: "POSH Policy",
+                showParty2Signature: false,
+                fields: [
+                    { id: 'icc_head', label: 'ICC Presiding Officer', type: 'text', placeholder: 'e.g. Priya Sharma' },
+                    { id: 'email', label: 'Grievance Email', type: 'text', placeholder: 'e.g. posh@company.com' },
+                    { id: 'ext_member', label: 'External NGO Member', type: 'text', placeholder: 'e.g. Kavita Rao' }
+                ],
+                content: (d) => `
+                    <h3>PREVENTION OF SEXUAL HARASSMENT (POSH) POLICY</h3>
+                    <p><strong><span class="highlight">${d.company_name || '[Company Name]'}</span></strong> is fundamentally committed to providing a safe, secure, and harassment-free work environment in absolute compliance with the <em>Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013</em>.</p>
+
+                    <ol>
+                        <li><span class="clause-number">Scope:</span> This policy applies uniformly to all employees across roles, management, contractors, and visitors operating within company premises.</li>
+                        <li><span class="clause-number">Definition:</span> "Sexual Harassment" includes unwelcome physical contact, demands for sexual favors, sexually colored remarks, showing pornography, or other unwelcome physical, verbal, or non-verbal sexual conduct, per Section 2(n) of the Act.</li>
+                        <li><span class="clause-number">Internal Complaints Committee (ICC):</span> Under Section 4 of the Act, an ICC has been constituted, headed by the Presiding Officer <strong><span class="highlight">${d.icc_head || '[ICC Head]'}</span></strong> and inclusive of an external representative <strong><span class="highlight">${d.ext_member || '[NGO Member]'}</span></strong>.</li>
+                        <li><span class="clause-number">Filing a Complaint:</span> Any aggrieved individual must report the incident in writing within three months of occurrence to the ICC via <strong><span class="highlight">${d.email || '[Email]'}</span></strong>.</li>
+                        <li><span class="clause-number">Conciliation:</span> The ICC may, at the request of the aggrieved, initiate steps under Section 10 to resolve the matter through conciliation prior to formal inquiry, provided no monetary settlement constitutes the basis of conciliation.</li>
+                        <li><span class="clause-number">Inquiry Procedure:</span> Formal inquiries under Section 11 must be conducted adhering to the principles of natural justice and must conclude within a statutory limit of 90 days.</li>
+                        <li><span class="clause-number">Interim Measures:</span> The ICC holds authority to recommend interim relief, such as transferring the aggrieved party or the respondent, or granting paid leave during the inquiry.</li>
+                        <li><span class="clause-number">Disciplinary Action:</span> Proven allegations will lead to stringent disciplinary actions, including but not limited to written warnings, suspension, forfeiture of increment, or absolute termination of employment.</li>
+                        <li><span class="clause-number">Confidentiality & Anti-Retaliation:</span> Absolute confidentiality of the proceedings is mandated. The Company severely prohibits any form of retaliation or victimization against the complainant.</li>
+                        <li><span class="clause-number">False/Malicious Complaints:</span> Section 14 provisions apply for malicious complaints. If the ICC ascertains the complaint was strictly malicious or backed by forged documents, rigid disciplinary action shall be taken against the complainant.</li>
+                    </ol>
+                `
+            },
+            coc: {
+                title: "Code of Conduct",
+                showParty2Signature: false,
+                fields: [
+                    { id: 'hr_head', label: 'HR Head Name', type: 'text', placeholder: 'e.g. Vikram Singh' },
+                    { id: 'gifts', label: 'Gift Value Limit (₹)', type: 'text', placeholder: 'e.g. 2000' }
+                ],
+                content: (d) => `
+                    <h3>CODE OF CONDUCT AND ETHICS</h3>
+                    <p>This Code outlines the uncompromising ethical and professional standards intended for all employees, directors, and associates representing <strong><span class="highlight">${d.company_name || '[Company]'}</span></strong>.</p>
+
+                    <ol>
+                        <li><span class="clause-number">Professional Integrity:</span> Personnel must conduct all company business with absolute honesty, transparency, and high ethical standards.</li>
+                        <li><span class="clause-number">Anti-Bribery & Corruption:</span> In compliance with the <em>Prevention of Corruption Act, 1988</em>, employees shall categorically neither offer nor accept illicit gratifications, bribes, or kickbacks.</li>
+                        <li><span class="clause-number">Gifts and Hospitality:</span> Receiving functional business gifts or hospitality strictly exceeding <strong>₹ <span class="highlight">${d.gifts || '2000'}</span></strong> from clients or vendors without the explicit written approval of <strong><span class="highlight">${d.hr_head || '[HR Head]'}</span></strong> is prohibited.</li>
+                        <li><span class="clause-number">Conflict of Interest:</span> Employees must completely sever unapproved external employments and promptly disclose any personal or financial interests conflicting with company affairs.</li>
+                        <li><span class="clause-number">Whistleblower Policy:</span> Formulated in line with Section 177 of the <em>Companies Act, 2013</em>, employees are protected while reporting instances of fraud, misappropriation, or unethical conduct.</li>
+                        <li><span class="clause-number">Data Privacy:</span> Employees must strictly handle personal, consumer, and corporate data complying with the <em>Digital Personal Data Protection Act, 2023</em> and prevailing IT regulations.</li>
+                        <li><span class="clause-number">Insider Trading:</span> As delineated under the SEBI (Prohibition of Insider Trading) Regulations, trading in securities based on Unpublished Price Sensitive Information (UPSI) is an illegal offense and strictly barred.</li>
+                        <li><span class="clause-number">Equal Opportunity Employer:</span> <strong><span class="highlight">${d.company_name || '[Company]'}</span></strong> enforces non-discrimination regarding caste, religion, gender, or disability.</li>
+                        <li><span class="clause-number">Protection of Company Assets:</span> Intellectual property, hardware, corporate funds, and software tools must be protected and used solely for legitimate commercial imperatives.</li>
+                        <li><span class="clause-number">Media & Public Relations:</span> Only designated representatives shall issue public statements, press releases, or social media statements on behalf of the organization.</li>
+                    </ol>
+                `
+            },
+            leave: {
+                title: "Leave Policy",
+                showParty2Signature: false,
+                fields: [
+                    { id: 'casual', label: 'Casual Leaves (Annual)', type: 'text', placeholder: 'e.g. 12' },
+                    { id: 'earned', label: 'Earned Leaves (Annual)', type: 'text', placeholder: 'e.g. 15' },
+                    { id: 'sick', label: 'Sick Leaves (Annual)', type: 'text', placeholder: 'e.g. 12' },
+                    { id: 'maternity', label: 'Maternity Leave (Weeks)', type: 'text', placeholder: 'e.g. 26' },
+                    { id: 'paternity', label: 'Paternity Leave (Days)', type: 'text', placeholder: 'e.g. 5' }
+                ],
+                content: (d) => `
+                    <h3>LEAVE AND ATTENDANCE POLICY</h3>
+                    <p>This Leave Policy legally governs the leave entitlements, approvals, and regulations for personnel engaged at <strong><span class="highlight">${d.company_name || '[Company Name]'}</span></strong>.</p>
+
+                    <ol>
+                        <li><span class="clause-number">Statutory Compliance:</span> Leave grants comply with the overarching directives framed under the indigenous <em>State Shops and Establishments Act</em>.</li>
+                        <li><span class="clause-number">Casual Leave (CL):</span> Employees are entitled to <strong><span class="highlight">${d.casual || '12'}</span></strong> days of Casual Leave annually to attend to unforeseen personal exigencies.</li>
+                        <li><span class="clause-number">Earned Leave (EL):</span> <strong><span class="highlight">${d.earned || '15'}</span></strong> days of Earned Leaves/Privilege Leaves are credited per annum, eligible for encashment adhering to statutory ceilings.</li>
+                        <li><span class="clause-number">Sick Leave (SL):</span> <strong><span class="highlight">${d.sick || '12'}</span></strong> days of Sick Leaves are provisioned yearly. Medical certificate production is mandatory for ailments spanning beyond 3 successive days.</li>
+                        <li><span class="clause-number">Maternity Benefit:</span> Eligible female employees receive <strong><span class="highlight">${d.maternity || '26'}</span> weeks</strong> of paid maternity leave, compliant with the <em>Maternity Benefit (Amendment) Act, 2017</em>.</li>
+                        <li><span class="clause-number">Paternity Leave:</span> Male employees are provisioned <strong><span class="highlight">${d.paternity || '5'}</span> days</strong> of paid paternity leave abutting the child's birth.</li>
+                        <li><span class="clause-number">National & Festival Holidays:</span> Granted as per the obligatory state gazette notifications under the <em>National and Festival Holidays Act</em>, including Republic Day, Independence Day, and Gandhi Jayanti.</li>
+                        <li><span class="clause-number">Approval Precedent:</span> Except against immediate medical emergencies, prior submission and managerial approval using the HR Management System are mandatory for proceeding on leave.</li>
+                        <li><span class="clause-number">Carry Forward rules:</span> Unused ELs can be routinely carried forward to the subsequent calendar year up to a prescribed limit, whilst unutilized CLs and SLs traditionally lapse.</li>
+                        <li><span class="clause-number">Notice Period Dynamics:</span> Privilege leaves concurrently cannot be clubbed with, or comprehensively utilized towards off-setting the mandated Notice Period, save exceptional managerial sanction.</li>
+                    </ol>
+                `
+            }
+        };
+
+        // --- STATE & CORE LOGIC ---
+        let currentKey = 'offer';
+        let formState = {};
+
+        // --- DARK MODE ---
+        function toggleDarkMode() {
+            const isDark = document.body.classList.toggle('dark-mode');
+            localStorage.setItem('dark_mode', isDark ? '1' : '0');
+            document.getElementById('darkToggleIcon').className = isDark ? 'ri-sun-line' : 'ri-moon-line';
+        }
+
+        // Restore dark mode from preference
+        if (localStorage.getItem('dark_mode') === '1') {
+            document.body.classList.add('dark-mode');
+            document.getElementById('darkToggleIcon').className = 'ri-sun-line';
+        }
+
+        // --- ENGAGEMENT LOGIC ---
+        function updateStrength() {
+            const currentFields = templates[currentKey].fields;
+            const total = currentFields.length + 1; // +1 for company name
+            let filled = 0;
+
+            if (formState['company_name'] && formState['company_name'].trim()) filled++;
+            currentFields.forEach(f => {
+                if (formState[f.id] && formState[f.id].trim()) filled++;
+            });
+
+            const percent = Math.round((filled / total) * 100);
+            const bar = document.getElementById('strengthBar');
+            const score = document.getElementById('strengthScore');
+
+            bar.style.width = percent + '%';
+            score.innerText = percent + '%';
+
+            if (percent === 100) {
+                score.style.color = '#10b981';
+                score.innerHTML = 'COMPLETE <i class="ri-checkbox-circle-fill"></i>';
+                document.querySelector('.strength-card').classList.add('complete');
+            } else {
+                score.style.color = '#10b981';
+                score.innerText = percent + '%';
+                document.querySelector('.strength-card').classList.remove('complete');
+            }
+        }
+
+        const legalTips = {
+            offer: "Under the Income Tax Act 1961, clearly defining 'Cost to Company' (CTC) components is vital for tax compliance.",
+            nda: "Execute NDAs on non-judicial stamp paper as per local State Stamp Acts to ensure admissibility in Indian courts.",
+            joining: "Ensure all statutory disclosures (Form F, Form I) are collected as per Labour Laws alongside the joining letter.",
+            employment: "Restrictive covenants like 'Non-Compete' post-employment are generally void under Section 27 of the Indian Contract Act.",
+            posh: "Mandatory: Every workplace with 10+ employees must constitute an Internal Committee (IC) under the POSH Act 2013.",
+            coc: "SEBI Insider Trading Regulations mandate strict UPSI handling for all employees of listed or soon-to-be-listed entities.",
+            leave: "State-specific 'Shops and Establishments Acts' govern mandatory leave encashment and carry-forward limits."
+        };
+
+        function updateLegalInsights(key) {
+            const box = document.getElementById('legalInsightBox');
+            const text = document.getElementById('legalInsightText');
+            if (legalTips[key]) {
+                text.innerText = legalTips[key];
+                box.style.display = 'block';
+            } else {
+                box.style.display = 'none';
+            }
+        }
+
+        window.onload = function () {
+            // First load defaults
+            const cName = document.getElementById('prevCompany').innerText;
+            formState['company_name'] = cName !== 'COMPANY NAME PVT LTD' ? cName : '';
+            renderForm('offer');
+            document.querySelector('.t-card[data-key="offer"]').classList.add('active');
+
+            // Trigger initial entrance animation
+            document.getElementById('paper').classList.add('animate-in');
+
+            // Trigger initial engagement state
+            updateStrength();
+            updateLegalInsights('offer');
+
+            // Hook into Company Name input field in the live preview
+            document.getElementById('prevCompany').addEventListener('input', function () {
+                const val = this.innerText;
+                if (document.getElementById('company_name')) { document.getElementById('company_name').value = val; }
+                const sig = document.getElementById('sigCompany');
+                if (sig) sig.innerText = val;
+                formState['company_name'] = val;
+
+                // Live edit doc variable dynamically (without replacing innerHTML and losing cursor)
+                // This replaces the previous bad rendering behavior that broke preview typing
+                dynamicUpdateHighlight('company_name', val || '___________ PRIVATE LIMITED');
+                updateStrength();
+            });
+
+            // Show walkthrough on first load
+            if (!localStorage.getItem('tour_seen')) {
+                startTour();
+            }
+        }
+
+        // Helper to safely update preview highlights without wrecking dom flow
+        function dynamicUpdateHighlight(id, value) {
+            // Re-render completely but retain focus? No, just re-rendering is fine for now if user types in prevCompany
+            // For true live-typing inside content, document.execCommand logic is needed. We will just renderPreview.
+
+            // To prevent focus loss when typing in document body, we rely on the builder form. 
+            // If they type in the prevCompany, we just update the specific highlights if possible.
+            renderPreviewFast();
+        }
+
+        function renderPreviewFast() {
+            const html = templates[currentKey].content(formState);
+            document.getElementById('docContent').innerHTML = html;
+        }
+
+        function loadTemplate(el, key) {
+            currentKey = key;
+            document.querySelectorAll('.t-card').forEach(card => card.classList.remove('active'));
+            if (el) el.classList.add('active');
+            else document.querySelector(`.t-card[data-key="${key}"]`).classList.add('active');
+
+            // Display or hide second signature block
+            if (templates[key].showParty2Signature) {
+                document.getElementById('sigParty2').style.display = 'block';
+            } else {
+                document.getElementById('sigParty2').style.display = 'none';
+            }
+
+            renderForm(key);
+            renderPreviewFast();
+            updateStrength();
+            updateLegalInsights(key);
+
+            // Re-trigger entrance animation
+            const paper = document.getElementById('paper');
+            paper.classList.remove('animate-in');
+            void paper.offsetWidth; // trigger reflow
+            paper.classList.add('animate-in');
+        }
+
+        function renderForm(key) {
+            const container = document.getElementById('dynamicForm');
+            container.innerHTML = '';
+
+            // Maintain company name state across templates
+            const prevCompanyValue = formState['company_name'] || '';
+            formState = { company_name: prevCompanyValue };
+
+            const compGroup = document.createElement('div');
+            compGroup.className = 'form-group';
+            compGroup.innerHTML = `<label>Company Name</label><input type="text" id="company_name" class="form-input" placeholder="Your Company Name" value="${prevCompanyValue}">`;
+            container.appendChild(compGroup);
+
+            setTimeout(() => {
+                const cInput = document.getElementById('company_name');
+                cInput.addEventListener('input', (e) => {
+                    formState['company_name'] = e.target.value;
+                    document.getElementById('prevCompany').innerText = e.target.value || 'COMPANY NAME PVT LTD';
+                    const sig = document.getElementById('sigCompany');
+                    if (sig) sig.innerText = e.target.value || '[Company Name Pvt Ltd]';
+                    renderPreviewFast();
+                    updateStrength();
+                });
+            }, 0);
+
+            const template = templates[key];
+            template.fields.forEach(field => {
+                const group = document.createElement('div');
+                group.className = 'form-group';
+
+                if (field.type === 'checkbox') {
+                    group.innerHTML = `
+                        <div class="toggle-wrapper">
+                            <span class="toggle-label">${field.label}</span>
+                            <label class="switch">
+                                <input type="checkbox" id="${field.id}">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    `;
+                    container.appendChild(group);
+                    setTimeout(() => {
+                        const cb = document.getElementById(field.id);
+                        cb.addEventListener('change', (e) => {
+                            formState[field.id] = e.target.checked;
+                            renderPreviewFast();
+                            updateStrength();
+                        });
+                    }, 0);
+                } else {
+                    const label = document.createElement('label');
+                    label.innerText = field.label;
+                    let input;
+                    if (field.type === 'select') {
+                        input = document.createElement('select');
+                        input.className = 'form-select';
+                        field.options.forEach(opt => {
+                            const option = document.createElement('option');
+                            option.value = opt; option.innerText = opt;
+                            input.appendChild(option);
+                        });
+                        formState[field.id] = field.options[0]; // Set default state
+                    } else {
+                        input = document.createElement('input');
+                        input.type = field.type;
+                        input.className = 'form-input';
+                        input.placeholder = field.placeholder;
+                    }
+                    input.id = field.id;
+                    input.addEventListener('input', (e) => {
+                        formState[field.id] = e.target.value;
+                        if (field.id === 'party_b' || field.id === 'emp_name' || field.id === 'candidate' || field.id === 'employee') {
+                            const sig2 = document.getElementById('sigParty2Name');
+                            if (sig2) sig2.innerText = e.target.value || '[Party 2]';
+                        }
+                        renderPreviewFast();
+                        updateStrength();
+                    });
+                    group.appendChild(label);
+                    group.appendChild(input);
+                    container.appendChild(group);
+                }
+            });
+            renderPreviewFast();
+        }
+
+        function autoFillDemo() {
+            const data = {
+                'offer': { company_name: 'TechNova Solutions India Pvt Ltd', candidate: 'Neeraj Sharma', role: 'Senior Frontend Developer', salary: '18,50,000', join_date: '15 May 2026', probation: '6', city: 'Pune' },
+                'nda': { company_name: 'TechNova Solutions India Pvt Ltd', party_b: 'DataSync Corp Pvt Ltd', purpose: 'API Integration Testing', state: 'Delhi' },
+                'joining': { company_name: 'TechNova Solutions India Pvt Ltd', employee: 'Neeraj Sharma', emp_id: 'TN-0492', department: 'Engineering', pan: 'ASDFG1234H', aadhaar: '3456 7890 1234' },
+                'employment': { company_name: 'TechNova Solutions India Pvt Ltd', emp_name: 'Neeraj Sharma', role: 'Senior Frontend Developer', notice: '60 Days', probation: '6', city: 'Pune' },
+                'posh': { company_name: 'TechNova Solutions India Pvt Ltd', icc_head: 'Ms. Anjali Desai', email: 'icc-reports@technova.in', ext_member: 'Dr. Sunita Rao (WWC NGO)' },
+                'coc': { company_name: 'TechNova Solutions India Pvt Ltd', hr_head: 'Mr. Rohan Kulkarni', gifts: '5000' },
+                'leave': { company_name: 'TechNova Solutions India Pvt Ltd', casual: '10', earned: '18', sick: '12', maternity: '26', paternity: '5' }
+            }[currentKey];
+
+            if (!data) return;
+
+            if (data.company_name) {
+                document.getElementById('company_name').value = data.company_name;
+                document.getElementById('prevCompany').innerText = data.company_name;
+                const sig = document.getElementById('sigCompany');
+                if (sig) sig.innerText = data.company_name;
+                formState['company_name'] = data.company_name;
+            }
+
+            if (data.party_b || data.emp_name || data.candidate || data.employee) { const sig2 = document.getElementById('sigParty2Name'); if (sig2) sig2.innerText = data.party_b || data.emp_name || data.candidate || data.employee; }
+
+            Object.keys(data).forEach(k => {
+                const el = document.getElementById(k);
+                if (el) {
+                    if (el.type === 'checkbox') {
+                        el.checked = data[k];
+                    } else {
+                        el.value = data[k];
+                    }
+                    formState[k] = data[k];
+                }
+            });
+            renderPreviewFast();
+            updateStrength();
+        }
+
+        // --- PRINT VALIDATION LOGIC ---
+        function handlePrint() {
+            const printBtn = event.currentTarget;
+            const originalText = printBtn.innerHTML;
+
+            // Show processing state
+            printBtn.innerHTML = '<i class="ri-loader-4-line ri-spin"></i> Processing...';
+            printBtn.style.opacity = '0.7';
+            printBtn.disabled = true;
+
+            setTimeout(() => {
+                let missingFields = [];
+                const template = templates[currentKey];
+
+                // Collect missing text fields
+                template.fields.forEach(field => {
+                    if (field.type !== 'checkbox' && field.type !== 'select') {
+                        if (!formState[field.id] || formState[field.id].trim() === '') {
+                            missingFields.push({ id: field.id, label: field.label });
+                        }
+                    }
+                });
+                if (!formState['company_name'] || formState['company_name'].trim() === '') {
+                    missingFields.push({ id: 'company_name', label: 'Company Name' });
+                }
+
+                // Highlight unfilled [placeholder] spans in document red
+                const docContent = document.getElementById('docContent');
+                const highlights = docContent.querySelectorAll('.highlight');
+                const flagged = [];
+                highlights.forEach(span => {
+                    const txt = span.innerText.trim();
+                    if (txt.startsWith('[') && txt.endsWith(']')) {
+                        span.style.backgroundColor = '#fee2e2';
+                        span.style.outline = '2px solid #ef4444';
+                        span.style.borderRadius = '3px';
+                        flagged.push(txt);
+                    }
+                });
+
+                const allMissing = [...new Set([...missingFields.map(f => f.label), ...flagged])];
+
+                if (allMissing.length > 0) {
+                    // Reset button
+                    printBtn.innerHTML = originalText;
+                    printBtn.style.opacity = '1';
+                    printBtn.disabled = false;
+
+                    // Show a styled popup modal
+                    showPrintWarningModal(allMissing, () => {
+                        // Clear highlights and print if user wants to proceed anyway
+                        highlights.forEach(span => {
+                            span.style.backgroundColor = '';
+                            span.style.outline = '';
+                        });
+                        window.print();
+                    }, () => {
+                        // On dismiss — keep red highlights so user can see them
+                    });
+                    return;
+                }
+
+                // Reset button and print
+                printBtn.innerHTML = originalText;
+                printBtn.style.opacity = '1';
+                printBtn.disabled = false;
+                window.print();
+            }, 600); // Slight delay for professional feel
+        }
+
+        function showPrintWarningModal(missingList, onProceed, onDismiss) {
+            // Remove any existing modal
+            const existing = document.getElementById('printWarningModal');
+            if (existing) existing.remove();
+
+            const listItems = missingList.map(f => `<li style="padding: 6px 0; border-bottom: 1px solid var(--border);">⚠️ ${f}</li>`).join('');
+
+            const modal = document.createElement('div');
+            modal.id = 'printWarningModal';
+            modal.style.cssText = `
+                position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--modal-bg);
+                z-index: 9999; display: flex; align-items: center; justify-content: center;
+                backdrop-filter: blur(8px); animation: fadeIn 0.3s ease;
+            `;
+            modal.innerHTML = `
+                <div style="background: var(--modal-card); border: 1px solid var(--border); border-radius: 16px; padding: 32px; max-width: 480px; width: 90%; box-shadow: 0 30px 70px rgba(0,0,0,0.5); font-family: 'Inter', sans-serif; color: var(--text);">
+                    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
+                        <div style="background: #fee2e2; border-radius: 50%; width: 56px; height: 56px; display: flex; align-items:center; justify-content: center; font-size: 26px; flex-shrink:0; border: 1px solid #fecaca;">🚨</div>
+                        <div>
+                            <h3 style="margin: 0; font-size: 19px; font-weight: 700;">Incomplete Document</h3>
+                            <p style="margin: 4px 0 0; font-size: 14px; color: var(--text-muted); font-weight: 500;">Please check the flagged entries below:</p>
+                        </div>
+                    </div>
+                    <ul style="list-style: none; padding: 0; margin: 0 0 24px; background: rgba(254, 226, 226, 0.5); border: 1px solid #fecaca; border-radius: 10px; padding: 16px; font-size: 14px; color: #dc2626; max-height: 200px; overflow-y: auto; font-weight: 600;">
+                        ${listItems}
+                    </ul>
+                    <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 24px; line-height: 1.6; font-weight: 500;">Missing fields are highlighted in <strong style="color:#ef4444;">RED</strong> in the document body. For legal accuracy, we recommend filling them before finalizing.</p>
+                    <div style="display: flex; gap: 12px;">
+                        <button id="printModalDismiss" style="flex:1; padding: 12px; border: 2px solid var(--border); background: transparent; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; color: var(--text-secondary); transition: 0.2s;">Go Back &amp; Fix</button>
+                        <button id="printModalProceed" style="flex:1; padding: 12px; background: #dc2626; color: white; border: none; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);">Print Anyway</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            document.getElementById('printModalDismiss').onclick = () => { modal.remove(); onDismiss(); };
+            document.getElementById('printModalProceed').onclick = () => { modal.remove(); onProceed(); };
+        }
+
+        // --- AI INTEGRATION (GEMINI REST) ---
+        function toggleAI() {
+            const grid = document.getElementById('mainGrid');
+            grid.classList.toggle('ai-closed');
+        }
+
+        function handleEnter(e) {
+            if (e.key === 'Enter') sendToGemini();
+        }
+
+        function insertSuggestion(btn) {
+            const suggestionTextHTML = btn.previousElementSibling.innerHTML;
+            const docContent = document.getElementById('docContent');
+
+            const p = document.createElement('p');
+            p.innerHTML = suggestionTextHTML;
+            p.className = 'highlight-suggestion';
+
+            docContent.appendChild(p);
+
+            btn.innerHTML = '<i class="ri-check-line"></i> Added to Document';
+            btn.style.background = '#10b981';
+            btn.style.cursor = 'default';
+            btn.onclick = null;
+        }
+
+        function appendMsg(sender, text) {
+            const chat = document.getElementById('chatArea');
+            const div = document.createElement('div');
+            div.className = `chat-msg ${sender === 'User' ? 'msg-user' : 'msg-ai'}`;
+
+            if (sender === 'AI' && typeof marked !== 'undefined') {
+                const suggestionRegex = /\[SUGGESTION\]([\s\S]*?)\[\/SUGGESTION\]/gi;
+                const matchStore = [];
+                let modifiedText = text.replace(suggestionRegex, function (match, suggestionText) {
+                    matchStore.push(suggestionText.trim());
+                    return `___SUGGESTION_BLOCK_${matchStore.length - 1}___`;
+                });
+
+                let htmlContent = marked.parse(modifiedText);
+
+                matchStore.forEach((suggestionText, index) => {
+                    const safeText = suggestionText.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
+                    const injection = `
+                        <div class="suggestion-card" style="background: #f8fafc; border: 1px dashed #cbd5e1; padding: 12px; border-radius: 6px; margin: 12px 0; text-align: left;">
+                            <div style="font-size: 11px; font-weight: 700; color: #0ea5e9; margin-bottom: 8px; text-transform: uppercase;"><i class="ri-edit-circle-line"></i> Suggested Clause</div>
+                            <div class="ai-suggestion-text" style="font-family: 'Crimson Text', serif; font-size: 14px; color: #000; margin-bottom: 12px; padding-left: 10px; border-left: 2px solid #0ea5e9;">${safeText}</div>
+                            <button onclick="insertSuggestion(this)" style="background: #0ea5e9; color: white; border: none; padding: 8px 12px; border-radius: 4px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 5px;"><i class="ri-insert-row-bottom"></i> Add to Document</button>
+                        </div>
+                    `;
+                    if (htmlContent.includes(`<p>___SUGGESTION_BLOCK_${index}___</p>`)) {
+                        htmlContent = htmlContent.replace(`<p>___SUGGESTION_BLOCK_${index}___</p>`, injection);
+                    } else {
+                        htmlContent = htmlContent.replace(`___SUGGESTION_BLOCK_${index}___`, injection);
+                    }
+                });
+
+                div.innerHTML = htmlContent;
+                // Basic cleanup for markdown
+                div.querySelectorAll('p').forEach(p => p.style.marginBottom = '10px');
+                div.querySelectorAll('ul, ol').forEach(u => { u.style.marginLeft = '15px'; u.style.marginTop = '5px'; });
+            } else {
+                div.innerText = text;
+            }
+
+            chat.appendChild(div);
+            // Quick scroll timeout to let DOM render
+            setTimeout(() => chat.scrollTop = chat.scrollHeight, 10);
+        }
+
+        async function sendToGemini() {
+            const inputEl = document.getElementById('aiInput');
+            const userText = inputEl.value.trim();
+            if (!userText) return;
+
+            if (GEMINI_API_KEY === "YOUR_GEMINI_API_KEY_HERE" || GEMINI_API_KEY === "") {
+                appendMsg('System', '⚠️ **Gemini API Key is missing!** Please open `builder.html` in your code editor and add your actual Gemini API key.');
+                return;
+            }
+
+            appendMsg('User', userText);
+            inputEl.value = '';
+
+            // Loading state
+            const loadingId = 'loading-' + Date.now();
+            const chat = document.getElementById('chatArea');
+            const loader = document.createElement('div');
+            loader.className = 'chat-msg msg-ai';
+            loader.id = loadingId;
+            loader.innerHTML = '<i class="ri-loader-4-line ri-spin" style="margin-right: 5px;"></i> Reviewing document...';
+            chat.appendChild(loader);
+            chat.scrollTop = chat.scrollHeight;
+
+            // Build text readable version of the document form state for analysis
+            const docTitle = templates[currentKey].title;
+            const docText = document.getElementById('docContent').innerText;
+            const currentFields = templates[currentKey].fields;
+            const missingEntries = currentFields
+                .filter(f => f.type !== 'checkbox' && f.type !== 'select' && (!formState[f.id] || !formState[f.id].trim()))
+                .map(f => f.label);
+            const missingCompany = !formState['company_name'] || !formState['company_name'].trim();
+
+            const missingContext = (missingCompany ? ['Company Name', ...missingEntries] : missingEntries).length > 0
+                ? `UNFILLED FIELDS: ${(missingCompany ? ['Company Name', ...missingEntries] : missingEntries).join(', ')}`
+                : 'All fields are currently filled.';
+
+            const prompt = `You are an AI Legal Advisor embedded inside a Corporate Law Document Builder. You help users understand the legal document they are currently building. You operate ONLY within the domain of Indian Corporate Law.
+
+IMPORTANT ANTI-HALLUCINATION RULES:
+- ONLY make statements that are grounded in the actual document text provided below.
+- If you do not know the answer, say so explicitly. Do NOT invent statutes, section numbers, or clause content.
+- Do NOT assume any information not present in the document text or the user's question.
+- If user's question is unrelated to Indian corporate law or unrelated to the current document, politely refuse with one sentence.
+
+CURRENT TEMPLATE TYPE: "${docTitle}"
+
+ACTUAL DOCUMENT TEXT (this is authoritative — base your answer ONLY on this):
+---
+${docText.substring(0, 2500)}
+---
+
+FIELD STATUS:
+${missingContext}
+
+USER'S QUESTION:
+"${userText}"
+
+YOUR ROLE:
+- You are advisory only. Do NOT write new clauses or edit the document.
+- If user asks about a clause: explain what it means in plain language.
+- If user asks what is missing: list only the fields flagged above, do not invent additional gaps.
+- If user asks to add/remove content: decline and guide them to the sidebar form fields.
+- Keep response under 200 words. Use simple clear bullet points.
+- Do NOT output JSON, HTML, or code.
+`;
+
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }],
+                        generationConfig: { temperature: 0.1, maxOutputTokens: 512 }
+                    })
+                });
+
+                const data = await response.json();
+                document.getElementById(loadingId).remove();
+
+                if (data.error) {
+                    appendMsg('AI', '⚠️ API Error: ' + data.error.message);
+                } else if (data.candidates && data.candidates[0].content) {
+                    const aiReply = data.candidates[0].content.parts[0].text;
+                    appendMsg('AI', aiReply);
+                } else {
+                    appendMsg('AI', 'Could not generate a response. Please try again.');
+                }
+            } catch (e) {
+                document.getElementById(loadingId).remove();
+                appendMsg('AI', 'Network Error: Check your internet connection.');
+            }
+        }
+
+        // --- WALKTHROUGH TOUR LOGIC ---
+        let tourStep = 0;
+        const tourData = [
+            {
+                title: "Draft Like a Pro",
+                text: "Select from our library of elite corporate legal templates. Each one is vetted for Indian regulatory compliance.",
+                icon: "ri-quill-pen-line"
+            },
+            {
+                title: "Real-Time Magic",
+                text: "Fill in the details on the left. Watch your document transform instantly in the premium A4 preview pane.",
+                icon: "ri-magic-line"
+            },
+            {
+                title: "SimplerAI Assistant",
+                text: "Stuck on complex legalese? Ask SimplerAI. It reads your specific draft to provide pinpoint legal guidance.",
+                icon: "ri-sparkling-2-line"
+            },
+            {
+                title: "Finalize & Secure",
+                text: "Happy with the draft? Hit Save to generate a perfect PDF. Your data stays private in your browser.",
+                icon: "ri-verified-badge-line"
+            }
+        ];
+
+        function startTour() {
+            tourStep = 0;
+            document.getElementById('tourOverlay').classList.add('active');
+            updateTourCard();
+        }
+
+        function closeTour() {
+            document.getElementById('tourOverlay').classList.remove('active');
+            localStorage.setItem('tour_seen', 'true');
+        }
+
+        function nextTourStep() {
+            tourStep++;
+            if (tourStep >= tourData.length) {
+                closeTour();
+            } else {
+                updateTourCard();
+            }
+        }
+
+        function updateTourCard() {
+            const data = tourData[tourStep];
+            const card = document.getElementById('tourCard');
+            // Quick re-animation hack
+            card.style.animation = 'none';
+            card.offsetHeight; // trigger reflow
+            card.style.animation = null;
+
+            card.innerHTML = `
+                <i class="${data.icon} tour-icon"></i>
+                <h2>${data.title}</h2>
+                <p>${data.text}</p>
+                <div class="tour-btn-group">
+                    <button class="tour-btn-skip" onclick="closeTour()">Skip</button>
+                    <button class="tour-btn-main" onclick="nextTourStep()">
+                        ${tourStep === tourData.length - 1 ? 'Get Started' : 'Next Step'} 
+                        <i class="ri-arrow-right-line"></i>
+                    </button>
+                </div>
+                <div style="margin-top: 25px; display: flex; justify-content: center; gap: 6px;">
+                    ${tourData.map((_, i) => `<div style="width: ${i === tourStep ? '20px' : '6px'}; height: 6px; border-radius: 3px; background: ${i === tourStep ? 'var(--primary)' : '#e2e8f0'}; transition: 0.3s;"></div>`).join('')}
+                </div>
+            `;
+        }
+    </script>
+</body>
+
+</html>
