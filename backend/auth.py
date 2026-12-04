@@ -6,18 +6,12 @@ from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from jose import JWTError, jwt
 from db import find_user_by_username
 
-# --- Configuration ---
-# In a real production app, this should be loaded from a secure environment variable
-SECRET_KEY = "b2a3f8e1c9d0a4f5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9" # Replace with your own key
+SECRET_KEY = "b2a3f8e1c9d0a4f5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9"
 
-# --- THIS IS THE FIX ---
-# The correct algorithm is HS256, not HS2256
 ALGORITHM = "HS256" 
-# --- END OF FIX ---
 
 ACCESS_TOKEN_EXPIRE_MINUTES = 480
 
-# This tells FastAPI that the URL to get a token is "/login"
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/login")
 
 # --- Helper Functions ---

@@ -28,8 +28,15 @@ document.addEventListener("DOMContentLoaded", () => {
             const data = await response.json();
 
             if (response.ok) {
+                if (data.access_token) {
+                    localStorage.setItem("access_token", data.access_token);
+                }
                 alert("Login successful!");
-                window.location.href = "./MainHomePage.html";
+                if (username.toLowerCase() === "admin") {
+                    window.location.href = "./admin.html";
+                } else {
+                    window.location.href = "./MainHomePage.html";
+                }
             } else if (response.status === 401) {
                 alert("Incorrect password. Please answer your security question.");
                 await fetchSecurityQuestion(username);
@@ -59,9 +66,18 @@ document.addEventListener("DOMContentLoaded", () => {
                 })
             });
 
+            const data = await response.json();
+
             if (response.ok) {
+                if (data.access_token) {
+                    localStorage.setItem("access_token", data.access_token);
+                }
                 alert("Security verification successful! Redirecting...");
-                window.location.href = "./MainHomePage.html";
+                if (currentUser && currentUser.toLowerCase() === "admin") {
+                    window.location.href = "./admin.html";
+                } else {
+                    window.location.href = "./MainHomePage.html";
+                }
             } else {
                 alert("Incorrect security answer. Please try again.");
             }

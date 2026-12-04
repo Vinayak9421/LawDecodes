@@ -1,0 +1,291 @@
+{
+  "sections": [
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "chapter": "I. PRELIMINARY",
+      "section_number": "1",
+      "section_title": "Short title, extent, application and commencement",
+      "text": "This Act may be called the Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017. It extends to the whole of the State of Maharashtra and applies to establishments employing ten or more workers.",
+      "keywords": [
+        "short title",
+        "extent",
+        "application",
+        "commencement",
+        "10 workers"
+      ],
+      "document_types_applicable": ["Statutory Compliance Records"]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "section_number": "2",
+      "section_title": "Definitions",
+      "text": "Defines key terms such as 'Employer', 'Establishment', 'Facilitator', 'Member of the family', 'Shop', 'Worker', and 'Wages'.",
+      "keywords": [
+        "definitions",
+        "employer",
+        "worker",
+        "shop",
+        "establishment"
+      ],
+      "document_types_applicable": ["Internal Policy Definitions"]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "section_number": "3",
+      "section_title": "Act not to apply to certain establishments and persons",
+      "text": "Specifies 13 categories of exemptions, including government offices, family members of the employer, and persons in managerial positions.",
+      "keywords": ["exemptions", "managerial", "government", "applicability"],
+      "document_types_applicable": ["List of Managerial Personnel"]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "section_number": "4",
+      "section_title": "Application of Act to other establishments and workers",
+      "text": "Empowers the State Government to apply the Act's provisions to any class of establishments or workers not originally covered.",
+      "keywords": ["extended application", "government notification"],
+      "document_types_applicable": ["Official Gazette Notifications"]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "section_number": "5",
+      "section_title": "Suspension of all or any of provisions of this Act",
+      "text": "Government power to suspend provisions during festivals or emergencies.",
+      "keywords": ["suspension", "festivals", "emergencies"],
+      "document_types_applicable": ["Temporary Exemption Orders"]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "chapter": "II. REGISTRATION",
+      "section_number": "6",
+      "section_title": "Registration of establishments",
+      "text": "Establishments with 10+ workers must apply for registration online within 60 days of commencement. Certificate valid for up to 10 years.",
+      "keywords": [
+        "registration",
+        "Form B",
+        "10 workers",
+        "online application"
+      ],
+      "document_types_applicable": [
+        "Form A (Application)",
+        "Form B (Certificate)"
+      ]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "section_number": "7",
+      "section_title": "Intimation of establishment employing less than ten workers",
+      "text": "Establishments with fewer than 10 workers must give an online intimation and receive an intimation receipt.",
+      "keywords": ["intimation", "less than 10 workers", "Form G"],
+      "document_types_applicable": ["Form F (Intimation)", "Form G (Receipt)"]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "section_number": "8",
+      "section_title": "Cancellation of registration",
+      "text": "The Facilitator can cancel registration if it was obtained by fraud or if the establishment closes.",
+      "keywords": ["cancellation", "fraud", "closing"],
+      "document_types_applicable": ["Cancellation Notice"]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "section_number": "9",
+      "section_title": "Change to be communicated to Facilitator",
+      "text": "Any change in registration particulars must be notified online within 30 days.",
+      "keywords": ["change notification", "30 days", "amendment"],
+      "document_types_applicable": ["Form I (Notice of Change)"]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "section_number": "10",
+      "section_title": "Closing of establishment to be communicated to Facilitator",
+      "text": "Employer must notify the Facilitator of the closing of the establishment within 30 days.",
+      "keywords": ["closing", "notification", "30 days"],
+      "document_types_applicable": ["Form J (Notice of Closing)"]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "chapter": "III. HOURS OF WORK, REST, AND OVERTIME",
+      "section_number": "11",
+      "section_title": "Opening and closing hours",
+      "text": "Empowers the Government to fix or remove restrictions on opening and closing hours for different classes of shops.",
+      "keywords": ["timings", "opening hours", "closing hours"],
+      "document_types_applicable": ["Notice of Timings"]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "section_number": "12",
+      "section_title": "Daily and weekly hours of work and interval for rest",
+      "text": "Max 9 hours daily and 48 hours weekly. Rest interval of 30 mins after 5 hours of work.",
+      "keywords": ["9 hours", "48 hours", "rest interval"],
+      "document_types_applicable": [
+        "Attendance Register",
+        "Form M (Notice of Work Hours)"
+      ]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "section_number": "13",
+      "section_title": "Prohibition of discrimination against women",
+      "text": "Prohibits discrimination in recruitment and wages. Permits night shifts with consent and safety/transport measures.",
+      "keywords": ["women safety", "night shift", "non-discrimination"],
+      "document_types_applicable": [
+        "Form L (Night Shift Consent)",
+        "Transport Log"
+      ]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "section_number": "14",
+      "section_title": "Spread-over",
+      "text": "Spread-over limited to 10.5 hours daily (12 hours if overtime is involved).",
+      "keywords": ["spread-over", "10.5 hours"],
+      "document_types_applicable": ["Work Rosters"]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "section_number": "15",
+      "section_title": "Wages for overtime",
+      "text": "Work beyond 9 hours/day or 48 hours/week paid at double rates. Max 125 hours overtime per quarter.",
+      "keywords": ["double wages", "125 hours", "overtime"],
+      "document_types_applicable": ["Overtime Register", "Wage Slip"]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "section_number": "16",
+      "section_title": "Weekly holiday",
+      "text": "Compulsory weekly holiday of 24 consecutive hours. No wage deduction allowed.",
+      "keywords": ["weekly holiday", "24 hours rest"],
+      "document_types_applicable": ["Form N (Weekly Holiday Notice)"]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "chapter": "IV. LEAVE WITH PAY AND WAGES",
+      "section_number": "17",
+      "section_title": "Leave with pay and payment of wages",
+      "text": "Wages must be paid by the 7th of the following month. Sets basic leave framework.",
+      "keywords": ["wage payment", "deadline"],
+      "document_types_applicable": ["Payroll Register"]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "section_number": "18",
+      "section_title": "Leave entitlements",
+      "text": "8 days casual leave. Earned leave 1 day for every 20 worked (min 240 days service). 8 paid festival holidays (4 fixed).",
+      "keywords": [
+        "casual leave",
+        "earned leave",
+        "festival holidays",
+        "Maharashtra Day"
+      ],
+      "document_types_applicable": ["Form O (Leave Book)", "Holiday List"]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "chapter": "V. WELFARE PROVISIONS",
+      "section_number": "20",
+      "section_title": "First-aid",
+      "text": "Employer must provide accessible first-aid boxes as prescribed.",
+      "keywords": ["first-aid", "health"],
+      "document_types_applicable": ["Welfare Log"]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "section_number": "21",
+      "section_title": "Drinking water",
+      "text": "Sufficient supply of wholesome drinking water must be provided.",
+      "keywords": ["drinking water", "wholesome water"],
+      "document_types_applicable": ["Facility Inspection Log"]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "section_number": "22",
+      "section_title": "Latrines and urinals",
+      "text": "Separate latrines and urinals for men and women must be maintained.",
+      "keywords": ["sanitation", "washrooms"],
+      "document_types_applicable": ["Cleaning Schedule"]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "section_number": "23",
+      "section_title": "Crèche facility",
+      "text": "Mandatory for 50+ workers. Common crèche allowed within 1 km radius.",
+      "keywords": ["crèche", "50 workers", "child care"],
+      "document_types_applicable": ["Crèche Record"]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "section_number": "24",
+      "section_title": "Canteen",
+      "text": "Mandatory for 100+ workers to provide a canteen.",
+      "keywords": ["canteen", "100 workers"],
+      "document_types_applicable": ["Canteen Committee Minutes"]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "chapter": "VI. ENFORCEMENT",
+      "section_number": "28",
+      "section_title": "Appointment of Facilitators",
+      "text": "Government appoints Chief Facilitator and Facilitators to enforce the Act.",
+      "keywords": ["Facilitator", "enforcement", "Chief Facilitator"],
+      "document_types_applicable": ["Inspector Diary"]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "section_number": "29",
+      "section_title": "Powers and duties of Facilitator",
+      "text": "Power to enter, inspect registers, examine persons, and seize records.",
+      "keywords": ["inspection", "entry", "seizure"],
+      "document_types_applicable": ["Inspection Report"]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "chapter": "VII. RECORDS AND RETURNS",
+      "section_number": "31",
+      "section_title": "Maintenance of registers and records",
+      "text": "Employer must maintain prescribed registers and records (electronically or manually).",
+      "keywords": ["registers", "digital records", "Form Q"],
+      "document_types_applicable": ["Muster Roll-cum-Wage Register"]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "section_number": "32",
+      "section_title": "Annual Return",
+      "text": "Employer must submit an annual return online for the year ending 31st December.",
+      "keywords": ["annual return", "Form R"],
+      "document_types_applicable": ["Form R (Annual Return)"]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "chapter": "VIII. PENALTIES",
+      "section_number": "35",
+      "section_title": "Offences and penalties",
+      "text": "Penalty of up to ₹1 lakh for contravention; daily fine of ₹2,000 for continuing offences.",
+      "keywords": ["fine", "penalties", "₹1 lakh"],
+      "document_types_applicable": ["Legal Compliance Audit"]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "section_number": "36A",
+      "section_title": "Name board in Marathi",
+      "text": "Name board must be in Marathi (Devanagari script) and not smaller than other languages.",
+      "keywords": ["Marathi signage", "Devanagari"],
+      "document_types_applicable": ["Signage Photo Compliance"]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "section_number": "37",
+      "section_title": "Compounding of offences",
+      "text": "Allows certain offences to be compounded (settled via payment) by specified officers.",
+      "keywords": ["compounding", "settlement"],
+      "document_types_applicable": ["Compounding Application"]
+    },
+    {
+      "act": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
+      "section_number": "38",
+      "section_title": "Power to make rules",
+      "text": "The State Government may make rules for carrying out the purposes of this Act.",
+      "keywords": ["rules", "government power"],
+      "document_types_applicable": ["Maharashtra S&E Rules, 2018"]
+    }
+  ]
+}

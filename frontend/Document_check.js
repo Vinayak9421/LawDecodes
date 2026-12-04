@@ -208,6 +208,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   // --- INIT ---
   async function initializePage() {
     if (!token) {
+      alert("Please log in first to access Document Health Check.");
       window.location.href = "./Login.html";
       return;
     }

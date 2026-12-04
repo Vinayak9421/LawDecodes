@@ -1,0 +1,69 @@
+{
+  "sections": [
+    {
+      "act": "Child-Labour-Prohibition-And-Regulation-Act-1986",
+      "section_number": "24",
+      "section_title": "Amendment to Plantations Labour Act, 1951 regarding Child Age and Omissions",
+      "text": "24. Amendment of Act 69 of 1951.— In the Plantation s Labour Act, 1951,— (a) in section 2, in clauses (a) and (c), for the w ord “fifteenth”, the word “fourteenth” shall be substituted; (b) section 24 shall be omitted; (c) in section 26, in the opening portion, the word s “who has completed his twelfth year” shall be omitted.",
+      "keywords": [
+        "amendment",
+        "Plantations Labour Act, 1951",
+        "age limit",
+        "child labour",
+        "minimum age",
+        "substitution",
+        "omission",
+        "section 2",
+        "section 24",
+        "section 26"
+      ],
+      "document_types_applicable": [
+        "employment_agreement",
+        "offer_letter",
+        "company_policy"
+      ]
+    },
+    {
+      "act": "Child-Labour-Prohibition-And-Regulation-Act-1986",
+      "section_number": "25",
+      "section_title": "Amendment to Merchant Shipping Act, 1958 regarding Minimum Age for Employment",
+      "text": "25. Amendment of Act 44 of 1958.— In the Merchant Shipping Act, 1958, in section 109, for the word “fifteen”, the word “four teen” shall be substituted.",
+      "keywords": [
+        "amendment",
+        "Merchant Shipping Act, 1958",
+        "age limit",
+        "minimum age",
+        "employment",
+        "substitution",
+        "section 109",
+        "maritime labour"
+      ],
+      "document_types_applicable": [
+        "employment_agreement",
+        "offer_letter",
+        "company_policy"
+      ]
+    },
+    {
+      "act": "Child-Labour-Prohibition-And-Regulation-Act-1986",
+      "section_number": "26",
+      "section_title": "Amendment to Motor Transport Workers Act, 1961 regarding Minimum Age for Employment",
+      "text": "26. Amendment of Act 27 of 1961.— In the Motor Transport Workers Act, 1961, in section 2, in clauses (a) and (c), for the word “fifteenth”, the word “fourteenth” shall be substituted.",
+      "keywords": [
+        "amendment",
+        "Motor Transport Workers Act, 1961",
+        "age limit",
+        "minimum age",
+        "employment",
+        "substitution",
+        "section 2",
+        "transport labour"
+      ],
+      "document_types_applicable": [
+        "employment_agreement",
+        "offer_letter",
+        "company_policy"
+      ]
+    }
+  ]
+}

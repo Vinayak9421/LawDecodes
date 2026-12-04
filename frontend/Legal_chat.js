@@ -285,6 +285,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   async function initializePage() {
     if (!token) {
+      alert("Please log in first to access Legal Advice Chat.");
       window.location.href = "./Login.html";
       return;
     }

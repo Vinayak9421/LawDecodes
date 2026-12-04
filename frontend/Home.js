@@ -93,13 +93,35 @@ function saveInput(fieldId) {
   }
 }
 document.addEventListener("DOMContentLoaded", () => {
-  // --- Log Out Button ---
+  // --- Log In / Log Out Button ---
+  const token = localStorage.getItem('access_token');
   const logoutButton = document.getElementById('logout-button');
+  const adminLink = document.getElementById('admin-link');
+
+  if (token && adminLink) {
+    fetch('http://127.0.0.1:8000/api/profile', {
+      headers: { 'Authorization': `Bearer ${token}` }
+    })
+    .then(res => res.ok ? res.json() : null)
+    .then(data => {
+      if (data && data.username && data.username.toLowerCase() === 'admin') {
+        adminLink.style.display = 'inline-block';
+      }
+    })
+    .catch(() => {});
+  }
   if (logoutButton) {
-    logoutButton.addEventListener('click', () => {
-      localStorage.removeItem('access_token');
-      window.location.href = './Login.html';
-    });
+    if (!token) {
+      logoutButton.textContent = 'Log In';
+      logoutButton.addEventListener('click', () => {
+        window.location.href = './Login.html';
+      });
+    } else {
+      logoutButton.addEventListener('click', () => {
+        localStorage.removeItem('access_token');
+        window.location.href = './Login.html';
+      });
+    }
   }
 
   // --- Scroll Animation for Feature Cards ---

@@ -1,8 +1,0 @@
-{
-    "python.analysis.extraPaths": [
-        "./Extraction_Pipeline",
-        "./RAG Model"
-    ]
-}
-
-

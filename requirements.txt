@@ -1,20 +1,23 @@
-# PyMuPDF>=1.24.4
-# Pillow>=10.0.0
-# easyocr>=1.7.1
-# fitz
-# python-docx
-# pymongo
-# python-dotenv
-# fastapi
-# uvicorn
-# passlib[bcrypt]
-# transformers>=4.44.2
-# datasets>=2.21.0
-# torch>=2.0.0
-# sentencepiece   # needed for BART/PEGASUS tokenizers
-# accelerate      # helps with training speed
-# scikit-learn
-# evaluate
+PyMuPDF>=1.24.4
+Pillow>=10.0.0
+easyocr>=1.7.1
+python-docx>=1.1.2
+pymongo>=4.6.0
+python-dotenv>=1.0.1
+fastapi>=0.111.0
+uvicorn>=0.30.0
+passlib[bcrypt]>=1.7.4
+python-jose[cryptography]>=3.3.0
+bcrypt>=4.0.0
+transformers>=4.44.2
+datasets>=2.21.0
+torch>=2.0.0
+sentencepiece
+accelerate
+scikit-learn
+evaluate
+peft
+spacy
 
 
 langchain>=0.3.19
@@ -64,3 +67,10 @@ reportlab>=4.0.0
 
 # Optional: For additional data manipulation
 numpy>=1.24.0
+
+# Graph RAG & Ollama (Mistral Legal Guidance & Document Health Check)
+ollama>=0.4.7
+networkx>=3.0
+rich>=13.0
+pyvis
+rouge-score>=0.1.2
